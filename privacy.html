@@ -3,124 +3,902 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Политика обработки персональных данных архитектурной студии ДОМПРОЕКТ в Минске.">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta name="robots" content="noindex, follow">
   <title>Политика обработки персональных данных — ДОМПРОЕКТ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f1f1f'/%3E%3Cpath d='M12 33 32 16l20 17v18H12Z' fill='%238b6f4e'/%3E%3Cpath d='M28 51V38h8v13' fill='%231f1f1f'/%3E%3C/svg%3E">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-           color: #2c2c2c; line-height: 1.7; background: #faf9f7; padding: 40px 20px; }
-    .wrap { max-width: 780px; margin: 0 auto; background: #fff;
-            padding: 48px 56px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
-    h1 { font-size: 1.8rem; margin-bottom: 8px; line-height: 1.3; }
-    .meta { color: #888; font-size: 0.9rem; margin-bottom: 32px;
-            padding-bottom: 24px; border-bottom: 1px solid #eee; }
-    h2 { font-size: 1.15rem; margin: 32px 0 12px; color: #1f1f1f; }
-    p, li { margin-bottom: 10px; font-size: 0.95rem; }
-    ul { padding-left: 24px; margin-bottom: 12px; }
-    a { color: #8b6f4e; }
-    .back { display: inline-block; margin-bottom: 24px; color: #8b6f4e;
-            text-decoration: none; font-weight: 600; }
-    .back:hover { text-decoration: underline; }
-    /* .fill { background: #fff3cd; padding: 1px 4px; font-weight: 600; } */
-    @media (max-width: 600px) { .wrap { padding: 28px 22px; } }
+    :root {
+      --accent: #8b6f4e;
+      --accent-dark: #6d553a;
+      --dark: #1f1f1f;
+      --gray: #6b6b6b;
+      --light: #f4f0ea;
+      --white: #fff;
+      --line: #e4ddd2;
+      --radius: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--dark);
+      background: var(--light);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    ul,
+    ol {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      color: var(--white);
+      background: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(calc(100% - 48px), 1120px);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 50px;
+      color: var(--white);
+      background: var(--dark);
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(31, 31, 31, .08);
+      background: rgba(244, 240, 234, .9);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 5px;
+      line-height: 1;
+    }
+
+    .logo__name {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: .065em;
+    }
+
+    .logo__name span {
+      color: var(--accent);
+    }
+
+    .logo__desc {
+      color: var(--gray);
+      font-size: .54rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid rgba(31, 31, 31, .18);
+      border-radius: 50px;
+      color: #3d3a36;
+      font-size: .8rem;
+      font-weight: 600;
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--white);
+      border-color: var(--dark);
+      background: var(--dark);
+    }
+
+    .policy-hero {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 88% 0%, rgba(139, 111, 78, .14), transparent 35%),
+        var(--light);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent-dark);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+    }
+
+    h1 {
+      max-width: 22ch;
+      margin-top: 17px;
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -.05em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .policy-hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      margin-top: 21px;
+      color: var(--gray);
+      font-size: .8rem;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: 242px minmax(0, 1fr);
+      align-items: start;
+      gap: 50px;
+      padding: 48px 0 90px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 104px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .65);
+    }
+
+    .toc__title {
+      margin-bottom: 12px;
+      color: var(--accent-dark);
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 5px;
+      padding: 0;
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li {
+      counter-increment: toc;
+    }
+
+    .toc a {
+      display: grid;
+      grid-template-columns: 23px 1fr;
+      gap: 4px;
+      color: var(--gray);
+      font-size: .78rem;
+      line-height: 1.45;
+      transition: color .2s ease;
+    }
+
+    .toc a::before {
+      color: #aa9b88;
+      content: counter(toc, decimal-leading-zero);
+      font-size: .64rem;
+      font-weight: 700;
+    }
+
+    .toc a:hover {
+      color: var(--accent-dark);
+    }
+
+    .policy {
+      width: min(100%, 760px);
+      padding: 44px 48px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 20px 55px rgba(31, 31, 31, .045);
+    }
+
+    .policy__intro {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+      color: #4f4c47;
+      font-size: .95rem;
+    }
+
+    .policy__intro p + p {
+      margin-top: 13px;
+    }
+
+    .policy section {
+      padding-top: 35px;
+      scroll-margin-top: 105px;
+    }
+
+    .policy h2 {
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+
+    .policy h3 {
+      margin: 22px 0 8px;
+      font-size: .98rem;
+      font-weight: 700;
+    }
+
+    .policy p,
+    .policy li {
+      color: #4e4b46;
+      font-size: .89rem;
+    }
+
+    .policy p + p {
+      margin-top: 11px;
+    }
+
+    .policy ul,
+    .policy ol {
+      display: grid;
+      gap: 7px;
+      padding-left: 21px;
+      margin-top: 11px;
+    }
+
+    .policy li::marker {
+      color: var(--accent);
+    }
+
+    .policy a {
+      color: var(--accent-dark);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .policy a:hover {
+      color: var(--dark);
+    }
+
+    .operator {
+      display: grid;
+      gap: 10px;
+      margin-top: 15px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--light);
+    }
+
+    .operator p {
+      display: grid;
+      grid-template-columns: 135px minmax(0, 1fr);
+      gap: 10px;
+      font-size: .83rem;
+      line-height: 1.55;
+    }
+
+    .operator strong {
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .meta-table {
+      width: 100%;
+      margin-top: 13px;
+      border-collapse: collapse;
+      font-size: .83rem;
+    }
+
+    .meta-table th,
+    .meta-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .meta-table th {
+      width: 42%;
+      color: #4b4843;
+      background: #faf8f4;
+      font-weight: 600;
+    }
+
+    .reset-box {
+      margin-top: 17px;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--light);
+    }
+
+    .reset-box p {
+      font-size: .8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      margin-top: 12px;
+      padding: 0 18px;
+      border: 1px solid rgba(31, 31, 31, .25);
+      border-radius: 50px;
+      color: var(--dark);
+      background: transparent;
+      font-size: .78rem;
+      font-weight: 700;
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--dark);
+      background: var(--white);
+      box-shadow: 0 8px 20px rgba(31, 31, 31, .08);
+      transform: translateY(-1px);
+    }
+
+    .reset-status {
+      margin-top: 9px;
+      color: var(--accent-dark) !important;
+      font-size: .76rem !important;
+    }
+
+    .footer {
+      padding: 30px 0;
+      color: rgba(255, 255, 255, .45);
+      background: #181818;
+      font-size: .75rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      transition: color .2s ease;
+    }
+
+    .footer a:hover {
+      color: var(--white);
+    }
+
+    @media (max-width: 980px) {
+      .policy-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 34px;
+      }
+
+      .toc {
+        display: none;
+      }
+
+      .policy {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: min(calc(100% - 32px), 1120px);
+      }
+
+      .header__inner {
+        min-height: 66px;
+        gap: 12px;
+      }
+
+      .logo__name {
+        font-size: 1.08rem;
+      }
+
+      .logo__desc {
+        display: none;
+      }
+
+      .back-link {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: .72rem;
+      }
+
+      .policy-hero {
+        padding: 45px 0 30px;
+      }
+
+      h1 {
+        font-size: clamp(1.95rem, 9.5vw, 2.7rem);
+      }
+
+      .policy-hero__meta {
+        display: grid;
+        gap: 4px;
+        margin-top: 16px;
+        font-size: .75rem;
+      }
+
+      .policy-layout {
+        padding-bottom: 62px;
+      }
+
+      .policy {
+        padding: 27px 19px;
+      }
+
+      .policy h2 {
+        font-size: 1.13rem;
+      }
+
+      .policy p,
+      .policy li {
+        font-size: .86rem;
+      }
+
+      .operator {
+        padding: 16px;
+      }
+
+      .operator p {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .meta-table,
+      .meta-table tbody,
+      .meta-table tr,
+      .meta-table th,
+      .meta-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .meta-table th {
+        border-bottom: 0;
+      }
+
+      .footer__inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      .header,
+      .toc,
+      .footer,
+      .reset-box,
+      .back-link {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .policy-hero {
+        padding: 0 0 20px;
+        background: #fff;
+      }
+
+      .policy-layout {
+        display: block;
+        padding: 20px 0;
+      }
+
+      .policy {
+        width: 100%;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .policy section {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <a href="index.html" class="back">← На главную</a>
-    <h1>Политика обработки персональных данных</h1>
-    <p class="meta">Редакция от <span class="fill">17 ноября 2026 г.</span></p>
+  <a class="skip-link" href="#policy">Перейти к тексту политики</a>
 
-    <h2>1. Общие положения</h2>
-    <p>Настоящая Политика разработана в соответствии с Законом Республики Беларусь
-    от 7 мая 2021 г. № 99-З «О защите персональных данных» и определяет порядок
-    обработки персональных данных и меры по обеспечению их безопасности,
-    предпринимаемые <span class="fill">Аленчиков Роман Вячеславович</span>
-    (далее — Оператор).</p>
-    <p>Оператор: <span class="fill">Аленчиков Роман Вячеславович</span>,
-    УНП <span class="fill">[УНП]</span>,
-    адрес: <span class="fill">Минск, ул. Шугаева, 19к2</span>,
-    email: <span class="fill">6044222@gmail.com</span>,
-    телефон: <span class="fill">+375 (29) 604-42-22</span>.</p>
-    <p>Используя данный сайт <span class="fill"></span> и отправляя заявку
-    через форму обратной связи, Пользователь подтверждает согласие с условиями
-    настоящей Политики.</p>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="ДОМПРОЕКТ — на главную">
+        <span class="logo__name">ДОМ<span>ПРОЕКТ</span></span>
+        <span class="logo__desc">архитектурная студия · Минск</span>
+      </a>
+      <a class="back-link" href="index.html">← На главную</a>
+    </div>
+  </header>
 
-    <h2>2. Какие данные мы собираем</h2>
-    <ul>
-      <li>имя;</li>
-      <li>номер телефона;</li>
-      <li>комментарий к заявке (при наличии);</li>
-      <li>промокод (при наличии);</li>
-      <li>технические данные: IP-адрес, тип браузера, источник перехода,
-          UTM-метки, страница обращения, дата и время заявки.</li>
-    </ul>
-    <p>Оператор не собирает специальные категории персональных данных
-    и биометрические данные.</p>
+  <main>
+    <section class="policy-hero" aria-labelledby="policy-title">
+      <div class="container">
+        <p class="eyebrow">Правовая информация</p>
+        <h1 id="policy-title">Политика обработки персональных данных</h1>
+        <div class="policy-hero__meta">
+          <span>Редакция от 26 ноября 2026 г.</span>
+          <span>Действует для сайта ДОМПРОЕКТ</span>
+        </div>
+      </div>
+    </section>
 
-    <h2>3. Цели обработки</h2>
-    <ul>
-      <li>связь с Пользователем для обсуждения заявки;</li>
-      <li>подготовка коммерческого предложения и заключение договора;</li>
-      <li>улучшение качества работы сайта и оценка эффективности рекламы.</li>
-    </ul>
+    <div class="container policy-layout">
+      <aside class="toc" aria-label="Содержание политики">
+        <p class="toc__title">Содержание</p>
+        <ol>
+          <li><a href="#general">Общие положения</a></li>
+          <li><a href="#terms">Основные понятия</a></li>
+          <li><a href="#operator">Оператор</a></li>
+          <li><a href="#data">Какие данные мы обрабатываем</a></li>
+          <li><a href="#purposes">Цели и основания обработки</a></li>
+          <li><a href="#consent">Согласие и его отзыв</a></li>
+          <li><a href="#third-parties">Передача данных</a></li>
+          <li><a href="#storage">Сроки и хранение</a></li>
+          <li><a href="#security">Защита данных</a></li>
+          <li><a href="#rights">Права субъекта данных</a></li>
+          <li><a href="#cookies">Cookie и аналитика</a></li>
+          <li><a href="#minors">Несовершеннолетние</a></li>
+          <li><a href="#changes">Изменения политики</a></li>
+          <li><a href="#contacts">Контакты оператора</a></li>
+        </ol>
+      </aside>
 
-    <h2>4. Правовые основания</h2>
-    <ul>
-      <li>согласие Пользователя, выраженное путём проставления отметки
-          в чекбоксе при отправке формы;</li>
-      <li>необходимость исполнения договора, стороной которого является
-          Пользователь.</li>
-    </ul>
+      <article class="policy" id="policy">
+        <div class="policy__intro">
+          <p>Настоящая Политика обработки персональных данных (далее — Политика) определяет порядок обработки и защиты персональных данных пользователей сайта архитектурной студии ДОМПРОЕКТ, а также права субъектов персональных данных.</p>
+          <p>Политика разработана в соответствии с Законом Республики Беларусь от 7 мая 2021 г. № 99-З «О защите персональных данных» (далее — Закон № 99-З) и применяется ко всем данным, которые оператор получает через формы на сайте, средства связи и сервисы, указанные в настоящей Политике.</p>
+          <p>Пожалуйста, внимательно ознакомьтесь с Политикой до отправки заявки. Отправляя форму, вы подтверждаете, что прочитали Политику и понимаете, как и для чего обрабатываются ваши данные.</p>
+        </div>
 
-    <h2>5. Способы и сроки обработки</h2>
-    <p>Обработка осуществляется смешанным способом (с использованием средств
-    автоматизации и без них). Данные хранятся не дольше, чем этого требуют
-    цели обработки, но не более <span class="fill">3 года</span>
-    с момента последнего обращения Пользователя, если иное не предусмотрено
-    законодательством.</p>
-    <p>Оператор принимает необходимые правовые, организационные и технические
-    меры для защиты данных от неправомерного доступа, уничтожения,
-    изменения, блокирования, копирования и распространения.</p>
+        <section id="general">
+          <h2>1. Общие положения</h2>
+          <p>1.1. Политика регулирует отношения между оператором и пользователем сайта (далее — пользователь, субъект персональных данных) по поводу обработки персональных данных.</p>
+          <p>1.2. Политика не распространяется на сайты и сервисы третьих лиц. Переходя по внешним ссылкам, пользователю следует ознакомиться с документами соответствующих сервисов.</p>
+          <p>1.3. Обработка персональных данных осуществляется на законной и справедливой основе, ограничивается достижением конкретных целей и не допускает избыточности собираемых данных.</p>
+          <p>1.4. Основные принципы обработки: законность, прозрачность, целевое ограничение, минимизация, точность, ограничение срока хранения и конфиденциальность.</p>
+        </section>
 
-    <h2>6. Передача данных третьим лицам</h2>
-    <p>Оператор не продаёт и не передаёт персональные данные третьим лицам,
-    за исключением случаев, предусмотренных законодательством, или когда
-    Пользователь дал отдельное согласие. Для обработки заявок используются
-    сторонние сервисы (Telegram, Google Sheets, Яндекс.Метрика), которые
-    обрабатывают данные в соответствии со своими политиками.</p>
+        <section id="terms">
+          <h2>2. Основные понятия</h2>
+          <ul>
+            <li><strong>Персональные данные</strong> — любая информация, относящаяся к идентифицированному или идентифицируемому физическому лицу.</li>
+            <li><strong>Обработка</strong> — любое действие или совокупность действий с персональными данными: сбор, запись, хранение, изменение, использование, передача, обезличивание, блокирование, удаление и уничтожение.</li>
+            <li><strong>Оператор</strong> — индивидуальный предприниматель или физическое лицо, осуществляющее деятельность без регистрации индивидуального предпринимателя, которое организует и осуществляет обработку персональных данных, а также определяет цели и состав обрабатываемых данных.</li>
+            <li><strong>Субъект персональных данных</strong> — пользователь, оставивший заявку или иным образом передавший свои данные оператору.</li>
+            <li><strong>Согласие</strong> — свободное, конкретное, информированное и однозначное волеизъявление субъекта на обработку его персональных данных.</li>
+          </ul>
+        </section>
 
-    <h2>7. Права Пользователя</h2>
-    <ul>
-      <li>получать информацию о своих персональных данных и их обработке;</li>
-      <li>требовать уточнения, блокирования или уничтожения данных;</li>
-      <li>отозвать согласие на обработку персональных данных в любой момент.</li>
-    </ul>
-    <p>Для реализации своих прав направьте письменный запрос на
-    <span class="fill">6044222@gmail.com</span> или по адресу:
-    <span class="fill">Минск, ул. Шугаева, 19к2, почтовый индекс 220141</span>.
-    Запрос рассматривается в течение 15 рабочих дней с момента получения.</p>
+        <section id="operator">
+          <h2>3. Оператор</h2>
+          <p>Оператором персональных данных является:</p>
 
-    <h2>8. Отзыв согласия</h2>
-    <p>Согласие может быть отозвано путём направления уведомления на
-    <span class="fill">[email]</span>. После отзыва согласия Оператор
-    прекращает обработку данных и уничтожает их, если отсутствуют иные
-    законные основания для продолжения обработки.</p>
+          <div class="operator">
+            <p><strong>Оператор</strong><span>Аленчиков Роман Вячеславович</span></p>
+            <!-- УНП не указан по требованию владельца сайта. -->
+            <p><strong>Адрес</strong><span>г. Минск, ул. Шугаева, 19к2</span></p>
+            <p><strong>Электронная почта</strong><span><a href="mailto:6044222@gmail.com">6044222@gmail.com</a></span></p>
+            <p><strong>Телефон</strong><span><a href="tel:+375296044222">+375 (29) 604-42-22</a></span></p>
+          </div>
 
-    <h2>9. Использование cookie и аналитики</h2>
-    <p>Сайт использует файлы cookie и сервис Яндекс.Метрика для сбора
-    обезличенной статистики. Продолжая использовать сайт, Пользователь
-    соглашается с этим. Отключить cookie можно в настройках браузера.</p>
+          <p>Контактные данные оператора для обращений указаны в разделе 14 Политики.</p>
+        </section>
 
-    <h2>10. Изменение Политики</h2>
-    <p>Оператор вправе вносить изменения в настоящую Политику. Актуальная
-    редакция всегда доступна на данной странице.</p>
+        <section id="data">
+          <h2>4. Какие данные мы обрабатываем</h2>
+          <p>4.1. Через форму на сайте оператор может получать следующие данные:</p>
+          <ul>
+            <li>имя, которое вы указали для обращения;</li>
+            <li>номер телефона;</li>
+            <li>сообщение о проекте, если вы решили его заполнить;</li>
+            <li>промокод, если он был указан вами или передан в ссылке;</li>
+            <li>UTM-метки, адрес страницы обращения, адрес предыдущей страницы (referrer);</li>
+            <li>адрес электронной почты и содержание переписки, если вы связались с оператором по email;</li>
+            <li>дату и время предоставления согласия, идентификатор заявки.</li>
+          </ul>
 
-    <h2>11. Контакты</h2>
-    <ul>
-      <li>Email: <span class="fill">6044222@gmail.com</span></li>
-      <li>Телефон: <span class="fill">+375 (29) 604-42-22</span></li>
-      <li>Адрес: <span class="fill">Минск, ул. Шугаева, 19к2</span></li>
-    </ul>
-  </div>
+          <p>4.2. При использовании аналитики с вашего отдельного согласия могут обрабатываться технические данные: IP-адрес, cookie-файлы, сведения о браузере и устройстве, источнике перехода, а также обезличенные действия на сайте.</p>
+
+          <p>4.3. Оператор не запрашивает специальные категории персональных данных и биометрические данные. Просим не указывать в поле «О проекте» сведения о здоровье, политических взглядах, религиозных убеждениях и другие чувствительные данные, если они не необходимы для обсуждения проекта.</p>
+
+          <p>4.4. Пользователь не обязан сообщать данные, кроме тех, которые необходимы для ответа на заявку. Без имени, телефона и согласия оператор не сможет обработать обращение.</p>
+        </section>
+        <section id="purposes">
+          <h2>5. Цели и основания обработки</h2>
+          <table class="meta-table">
+            <tbody>
+              <tr>
+                <th>Цель</th>
+                <td>Ответ на заявку, консультация, обсуждение проекта и подготовка к заключению договора.</td>
+              </tr>
+              <tr>
+                <th>Данные</th>
+                <td>Имя, телефон, сообщение о проекте.</td>
+              </tr>
+              <tr>
+                <th>Основание</th>
+                <td>Согласие субъекта; действия, необходимые для заключения договора по инициативе субъекта.</td>
+              </tr>
+              <tr>
+                <th>Цель</th>
+                <td>Учёт промокодов, партнёрских рекомендаций и источников обращения; оценка эффективности рекламы в обезличенном виде.</td>
+              </tr>
+              <tr>
+                <th>Данные</th>
+                <td>Промокод, UTM-метки, страница и referrer, дата заявки.</td>
+              </tr>
+              <tr>
+                <th>Основание</th>
+                <td>Согласие субъекта, выраженное при отправке формы.</td>
+              </tr>
+              <tr>
+                <th>Цель</th>
+                <td>Заключение и исполнение договора, авторский надзор, ведение расчётов и исполнение требований законодательства.</td>
+              </tr>
+              <tr>
+                <th>Данные</th>
+                <td>Данные, необходимые для договора и его исполнения, в объёме, установленном законодательством.</td>
+              </tr>
+              <tr>
+                <th>Основание</th>
+                <td>Договор, требования законодательства Республики Беларусь.</td>
+              </tr>
+              <tr>
+                <th>Цель</th>
+                <td>Анализ работы сайта и улучшение его содержания.</td>
+              </tr>
+              <tr>
+                <th>Данные</th>
+                <td>IP-адрес, cookie-файлы, технические сведения о посещении.</td>
+              </tr>
+              <tr>
+                <th>Основание</th>
+                <td>Отдельное согласие, выраженное через баннер аналитики.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>5.1. Оператор не использует персональные данные для массовых рассылок без отдельного согласия и не принимает решений, порождающих юридические последствия, исключительно на основании автоматизированной обработки.</p>
+          <p>5.2. Обработка в целях продвижения услуг может осуществляться только в объёме и на условиях, предусмотренных Законом № 99-З и полученным согласием.</p>
+        </section>
+
+        <section id="consent">
+          <h2>6. Согласие и его отзыв</h2>
+          <p>6.1. Отправляя форму на сайте, субъект даёт согласие на обработку имени, телефона, сообщения, промокода и технических сведений о заявке для целей, указанных в разделе 5 Политики. Согласие также распространяется на трансграничную передачу данных сервисам Google и Telegram, указанным в разделе 7.</p>
+          <p>6.2. Согласие на аналитические cookie предоставляется отдельно через баннер на сайте. Отказ от аналитики не ограничивает доступ к сайту и возможность отправить заявку.</p>
+          <p>6.3. Согласие может быть отозвано в любое время без объяснения причин. Для этого направьте запрос на <a href="mailto:6044222@gmail.com">6044222@gmail.com</a> или позвоните по телефону <a href="tel:+375296044222">+375 (29) 604-42-22</a>. В запросе укажите имя и телефон, которые использовались при обращении, чтобы оператор мог найти данные.</p>
+          <p>6.4. Отзыв согласия не влияет на законность обработки, осуществлённой до его получения. После отзыва оператор прекращает обработку и удаляет данные, если их дальнейшее хранение не требуется по закону или для исполнения договора.</p>
+          <p>6.5. Согласие на аналитику можно отозвать прямо на этой странице, сбросив сохранённый выбор. При следующем посещении основной страницы баннер аналитики появится снова.</p>
+
+          <div class="reset-box">
+            <p>Сбросить согласие на аналитику, сохранённое в этом браузере.</p>
+            <button class="btn" id="resetAnalytics" type="button">Отозвать согласие на аналитику</button>
+            <p class="reset-status" id="resetStatus" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section id="third-parties">
+          <h2>7. Передача данных</h2>
+          <p>7.1. Оператор не продаёт и не передаёт персональные данные третьим лицам для их собственного маркетинга.</p>
+          <p>7.2. Для технического приёма и хранения заявок и обращений могут использоваться:</p>
+          <ul>
+            <li><strong>Google Sheets / Google Apps Script</strong> (Google LLC) — сохранение заявки в защищённой таблице оператора;</li>
+            <li><strong>Gmail</strong> (Google LLC) — получение и хранение писем, направленных на контактный адрес оператора;</li>
+            <li><strong>Telegram</strong> (Telegram Messenger Inc.) — оперативное уведомление оператора о новой заявке;</li>
+            <li><strong>Яндекс.Метрика</strong> (ООО «Яндекс») — аналитика сайта, только после отдельного согласия и только если счётчик подключён.</li>
+          </ul>
+          <p>7.3. Указанные сервисы могут обрабатывать данные за пределами Республики Беларусь. Таким образом, отправка формы предполагает трансграничную передачу данных. Правовым основанием такой передачи является ваше согласие, которое вы подтверждаете отметкой в форме. Если вы не согласны с трансграничной передачей, не отправляйте форму — свяжитесь с оператором по телефону или электронной почте.</p>
+          <p>7.4. Оператор стремится выбирать поставщиков с разумными мерами защиты и передаёт им только тот объём данных, который необходим для соответствующей функции. Оператор не контролирует инфраструктуру Google, Telegram и Яндекса в полном объёме и рекомендует ознакомиться с их политиками конфиденциальности.</p>
+          <p>7.5. Передача данных уполномоченным государственным органам возможна только в случаях и порядке, предусмотренных законодательством Республики Беларусь.</p>
+        </section>
+
+        <section id="storage">
+          <h2>8. Сроки и хранение</h2>
+          <p>8.1. Заявки, по которым не был заключён договор, хранятся не дольше 12 месяцев с даты последнего взаимодействия, если иное не требуется для рассмотрения обращения или защиты прав оператора.</p>
+          <p>8.2. Если был заключён договор, данные хранятся в течение срока действия договора и срока, необходимого для исполнения требований законодательства и разрешения возможных споров.</p>
+          <p>8.3. Данные о согласии и отзыве согласия могут храниться в течение срока обработки и разумного срока после его окончания для подтверждения соблюдения законодательства.</p>
+          <p>8.4. Аналитические данные хранятся в течение срока, установленного настройками сервиса аналитики и необходимого для достижения цели анализа, после чего удаляются или обезличиваются.</p>
+          <p>8.5. По достижении целей обработки или при отзыве согласия данные удаляются или обезличиваются, за исключением данных, хранение которых обязательно по закону.</p>
+        </section>
+
+        <section id="security">
+          <h2>9. Защита данных</h2>
+          <p>9.1. Оператор принимает правовые, организационные и технические меры для защиты данных от неправомерного доступа, изменения, раскрытия, блокирования, уничтожения и иных неправомерных действий.</p>
+          <p>9.2. К мерам относятся: ограничение доступа к таблице заявок, использование уникальных паролей и двухфакторной аутентификации в аккаунтах, ограничение состава передаваемых данных, защищённые соединения HTTPS и резервное копирование.</p>
+          <p>9.3. При обнаружении инцидента, связанного с персональными данными, оператор принимает меры по его устранению и оценивает необходимость уведомления уполномоченного органа и субъектов данных в соответствии с законодательством.</p>
+          <p>9.4. Ни один способ передачи и хранения данных не обеспечивает абсолютную безопасность. Пользователь также несёт ответственность за безопасность используемого устройства и доступа к своей электронной почте и телефону.</p>
+        </section>
+
+        <section id="rights">
+          <h2>10. Права субъекта данных</h2>
+          <p>Субъект персональных данных имеет право:</p>
+          <ul>
+            <li>получать информацию о факте, целях, правовых основаниях и способах обработки своих данных;</li>
+            <li>требовать уточнения, изменения, блокирования или удаления недостоверных либо незаконно обрабатываемых данных;</li>
+            <li>отозвать согласие на обработку данных;</li>
+            <li>возражать против обработки в целях продвижения услуг;</li>
+            <li>получить сведения о передаче своих данных третьим лицам в предусмотренном законом объёме;</li>
+            <li>обратиться в уполномоченный орган по защите персональных данных — Национальный центр по защите персональных данных Республики Беларусь — и (или) в суд.</li>
+          </ul>
+          <p>Для реализации прав направьте запрос на <a href="mailto:6044222@gmail.com">6044222@gmail.com</a> или на почтовый адрес оператора. Оператор рассмотрит запрос в срок, установленный законодательством Республики Беларусь, и вправе запросить сведения, позволяющие достоверно идентифицировать заявителя и его данные.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>11. Cookie, localStorage и аналитика</h2>
+          <p>11.1. Сайт использует localStorage для сохранения параметров UTM, промокода и выбора в баннере согласия. Эти данные нужны, чтобы связать заявку с источником перехода и не показывать баннер повторно. Они не содержат имени, телефона или текста сообщения. Параметры источника хранятся не более 90 дней с момента последнего визита; выбор в баннере — до его изменения или очистки данных браузера.</p>
+          <p>11.2. Для аналитики используется сервис Яндекс.Метрика с номером счётчика, указанным в настройках сайта. Скрипт аналитики и соответствующие cookie подключаются только после нажатия «Принять аналитику».</p>
+          <p>11.3. Если вы выбираете «Только необходимые», аналитический скрипт не загружается, а сайт продолжает работать. Вы можете изменить выбор, сбросив его в разделе 6, а также удалить cookie и данные localStorage средствами браузера.</p>
+          <p>11.4. Сайт не использует рекламные пиксели социальных сетей и не передаёт события форм в рекламные кабинеты третьих лиц.</p>
+          <p>11.5. К необходимым данным localStorage относятся ключи <code>dp_attribution_v1</code> (UTM-метки и промокод) и <code>dp_analytics_consent_v1</code> (выбор пользователя в баннере).</p>
+        </section>
+
+        <section id="minors">
+          <h2>12. Несовершеннолетние</h2>
+          <p>12.1. Сайт предназначен для совершеннолетних пользователей. Оператор сознательно не собирает персональные данные несовершеннолетних и не адресует им услуги.</p>
+          <p>12.2. Если данные несовершеннолетнего были переданы без согласия законного представителя, законный представитель может обратиться к оператору для удаления таких данных.</p>
+        </section>
+
+        <section id="changes">
+          <h2>13. Изменения политики</h2>
+          <p>13.1. Оператор вправе изменять Политику при изменении законодательства, состава сервисов или процессов обработки данных. Новая редакция публикуется на этой странице с указанием даты.</p>
+          <p>13.2. Если изменения существенно затрагивают ранее предоставленное согласие, оператор принимает меры для получения нового согласия в предусмотренных законом случаях.</p>
+          <p>13.3. Продолжение использования сайта после публикации новой редакции не заменяет согласие, если законодательство требует его отдельного получения.</p>
+        </section>
+
+        <section id="contacts">
+          <h2>14. Контакты оператора</h2>
+          <p>По вопросам обработки персональных данных, отзыва согласия и реализации прав вы можете связаться с оператором:</p>
+          <ul>
+            <li>телефон: <a href="tel:+375296044222">+375 (29) 604-42-22</a>;</li>
+            <li>электронная почта: <a href="mailto:6044222@gmail.com">6044222@gmail.com</a>;</li>
+            <li>почтовый адрес: г. Минск, ул. Шугаева, 19к2;</li>
+            <li>часы работы: пн–пт, 8:00–18:00.</li>
+          </ul>
+          <p>Также вы вправе обратиться в Национальный центр по защите персональных данных Республики Беларусь.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 ДОМПРОЕКТ. Все права защищены.</span>
+      <span><a href="index.html">Вернуться на сайт</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const resetButton = document.getElementById('resetAnalytics');
+      const resetStatus = document.getElementById('resetStatus');
+      if (!resetButton) {
+        return;
+      }
+
+      function removeAnalyticsCookies() {
+        const names = document.cookie ? document.cookie.split(';') : [];
+        names.forEach(function (part) {
+          const name = part.split('=')[0].trim();
+          if (name.indexOf('_ym') === 0 || name.indexOf('ym_') === 0) {
+            document.cookie = name + '=; Max-Age=0; path=/';
+            document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+          }
+        });
+      }
+
+      resetButton.addEventListener('click', function () {
+        try {
+          window.localStorage.removeItem('dp_analytics_consent_v1');
+        } catch (error) {
+          // Если localStorage недоступен, остаётся удалить cookie средствами браузера.
+        }
+
+        removeAnalyticsCookies();
+        resetStatus.textContent = 'Согласие на аналитику отозвано. При следующем посещении сайта баннер появится снова.';
+      });
+    })();
+  </script>
 </body>
 </html>

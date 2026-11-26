@@ -1,597 +1,3720 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ДОМПРОЕКТ — проектирование коттеджей и дизайн интерьера в Минске</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="ДОМПРОЕКТ — архитектурная студия в Минске. Проектирование коттеджей, дизайн интерьера, ландшафт и авторский надзор в Минске и Минской области.">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ДОМПРОЕКТ — архитектурная студия в Минске">
+  <meta property="og:description" content="Проектируем коттеджи, в которых хочется жить. Проектирование домов и дизайн интерьера в Минске и Минской области.">
+  <meta property="og:locale" content="ru_BY">
+  <title>ДОМПРОЕКТ — архитектурная студия в Минске | Проектирование коттеджей и дизайн интерьера</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f1f1f'/%3E%3Cpath d='M12 33 32 16l20 17v18H12Z' fill='%238b6f4e'/%3E%3Cpath d='M28 51V38h8v13' fill='%231f1f1f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --accent: #8b6f4e;
+      --accent-dark: #6d553a;
+      --dark: #1f1f1f;
+      --gray: #6b6b6b;
+      --light: #f4f0ea;
+      --white: #fff;
+      --line: #e5ded3;
+      --radius: 12px;
+      --container: 1160px;
+      --shadow: 0 22px 55px rgba(31, 31, 31, .09);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body,
+    button,
+    input,
+    textarea {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    ul {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      color: var(--white);
+      background: var(--accent);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(calc(100% - 48px), var(--container));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 50px;
+      color: var(--white);
+      background: var(--dark);
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    section[id] {
+      scroll-margin-top: 92px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent-dark);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section--white {
+      background: var(--white);
+    }
+
+    .section--light {
+      background: var(--light);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 50px;
+    }
+
+    .section-head h2 {
+      max-width: 18ch;
+      margin-top: 16px;
+      font-size: clamp(2rem, 3.6vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .section-head__text {
+      max-width: 35ch;
+      padding-bottom: 4px;
+      color: var(--gray);
+      font-size: .96rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 27px;
+      border: 1px solid transparent;
+      border-radius: 50px;
+      font-size: .92rem;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(31, 31, 31, .14);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      cursor: wait;
+      opacity: .68;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn--primary {
+      color: var(--white);
+      background: var(--accent);
+      box-shadow: 0 10px 25px rgba(139, 111, 78, .2);
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn--outline {
+      color: var(--dark);
+      border-color: rgba(31, 31, 31, .24);
+      background: transparent;
+    }
+
+    .btn--outline:hover {
+      border-color: var(--white);
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(31, 31, 31, .1);
+    }
+
+    .btn--small {
+      min-height: 40px;
+      padding: 0 18px;
+      font-size: .78rem;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 50;
+      border-bottom: 1px solid transparent;
+      background: rgba(244, 240, 234, .74);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .header.is-scrolled {
+      border-color: rgba(31, 31, 31, .08);
+      background: rgba(244, 240, 234, .92);
+      box-shadow: 0 8px 30px rgba(31, 31, 31, .06);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 78px;
+    }
+
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      gap: 5px;
+      line-height: 1;
+    }
+
+    .logo__name {
+      color: var(--dark);
+      font-size: 1.34rem;
+      font-weight: 800;
+      letter-spacing: .065em;
+    }
+
+    .logo__name span {
+      color: var(--accent);
+    }
+
+    .logo__desc {
+      color: var(--gray);
+      font-size: .55rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-left: auto;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 8px 0;
+      color: #3e3e3e;
+      font-size: .86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .25s ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .header__phone {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 10px 16px;
+      border: 1px solid rgba(31, 31, 31, .15);
+      border-radius: 50px;
+      font-size: .86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+    }
+
+    .header__phone:hover {
+      color: var(--white);
+      border-color: var(--dark);
+      background: var(--dark);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 158px 0 106px;
+      background:
+        radial-gradient(circle at 87% 16%, rgba(139, 111, 78, .16), transparent 34%),
+        linear-gradient(180deg, #faf7f2 0%, var(--light) 100%);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(139, 111, 78, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 111, 78, .06) 1px, transparent 1px);
+      background-size: 76px 76px;
+      content: "";
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 84%);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 84%);
+    }
+
+    .hero__inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.13fr) minmax(330px, .78fr);
+      align-items: center;
+      gap: 68px;
+    }
+
+    .hero__copy {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      max-width: 13ch;
+      margin: 23px 0 26px;
+      font-size: clamp(2.9rem, 5.4vw, 5.1rem);
+      font-weight: 700;
+      letter-spacing: -.058em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero__lead {
+      max-width: 53ch;
+      color: var(--gray);
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      line-height: 1.7;
+    }
+
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .hero__actions .btn--outline {
+      margin-left: 14px;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 42px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(31, 31, 31, .12);
+      color: #53504c;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .hero__meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero__meta span::before {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .hero__visual {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 410px);
+      padding: 0 0 25px 30px;
+    }
+
+    .hero__arch {
+      position: relative;
+      height: 486px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 230px 230px var(--radius) var(--radius);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(139, 111, 78, .24), transparent 55%),
+        linear-gradient(155deg, #30302e 0%, var(--dark) 58%, #171717 100%);
+      box-shadow: 0 34px 80px rgba(31, 31, 31, .2);
+    }
+
+    .hero__arch::before {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      content: "";
+      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 88%);
+      mask-image: linear-gradient(to bottom, #000, transparent 88%);
+    }
+
+    .hero__arch::after {
+      position: absolute;
+      top: 104px;
+      left: 50%;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(139, 111, 78, .2);
+      content: "";
+      filter: blur(42px);
+      transform: translateX(-50%);
+    }
+
+    .hero__arch-head,
+    .hero__arch-foot {
+      position: absolute;
+      right: 32px;
+      left: 32px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255, 255, 255, .48);
+      font-size: .57rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hero__arch-head {
+      top: 34px;
+    }
+
+    .hero__arch-foot {
+      bottom: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, .11);
+      color: rgba(255, 255, 255, .66);
+      letter-spacing: .08em;
+      text-transform: none;
+    }
+
+    .hero__house {
+      position: absolute;
+      bottom: 94px;
+      left: 50%;
+      z-index: 1;
+      width: 242px;
+      height: 266px;
+      transform: translateX(-50%);
+    }
+
+    .hero__house::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #b89a75 0%, var(--accent) 55%, #70583b 100%);
+      clip-path: polygon(50% 0, 100% 29%, 100% 100%, 0 100%, 0 29%);
+      content: "";
+      filter: drop-shadow(0 24px 28px rgba(0, 0, 0, .26));
+    }
+
+    .hero__house::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 12px;
+      background: rgba(31, 31, 31, .18);
+      content: "";
+    }
+
+    .hero__window {
+      position: absolute;
+      bottom: 74px;
+      left: 23%;
+      z-index: 2;
+      width: 54%;
+      height: 90px;
+      border: 1px solid rgba(244, 240, 234, .62);
+      background:
+        linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(244, 240, 234, .48) 33.33%, transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(244, 240, 234, .48) 66.66%, transparent calc(66.66% + .5px)),
+        linear-gradient(0deg, transparent calc(50% - .5px), rgba(244, 240, 234, .48) 50%, transparent calc(50% + .5px)),
+        rgba(31, 31, 31, .18);
+    }
+
+    .hero__door {
+      position: absolute;
+      bottom: 12px;
+      left: 44%;
+      z-index: 3;
+      width: 17%;
+      height: 42px;
+      border-radius: 3px 3px 0 0;
+      background: rgba(31, 31, 31, .82);
+    }
+
+    .hero__chip {
+      position: absolute;
+      bottom: -26px;
+      left: -10px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 168px;
+      padding: 16px 20px;
+      border: 1px solid rgba(31, 31, 31, .05);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 20px 45px rgba(31, 31, 31, .14);
+    }
+
+    .hero__chip strong {
+      font-size: 1.02rem;
+      letter-spacing: -.02em;
+    }
+
+    .hero__chip span {
+      color: var(--gray);
+      font-size: .69rem;
+    }
+
+    .hero__side-note {
+      position: absolute;
+      right: -10px;
+      bottom: 76px;
+      color: var(--gray);
+      font-size: .59rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 278px;
+      padding: 27px 25px 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(139, 111, 78, .35);
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .service-card__icon {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      margin-bottom: 47px;
+      border-radius: var(--radius);
+      background: var(--light);
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .service-card__num {
+      position: absolute;
+      top: 29px;
+      right: 24px;
+      color: #b5aa9c;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    .service-card h3 {
+      max-width: 14ch;
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.3;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: .87rem;
+      line-height: 1.65;
+    }
+
+    /* Portfolio */
+    .projects-head-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gray);
+      font-size: .77rem;
+    }
+
+    .projects-head-note::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .project-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .project-card__media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(circle at 75% 22%, rgba(255, 255, 255, .6), transparent 30%),
+        linear-gradient(135deg, #d9cebe 0%, #eee8de 54%, #c7b8a4 100%);
+    }
+
+    .project-card__image {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2, .65, .3, 1);
+    }
+
+    .project-card:hover .project-card__image {
+      transform: scale(1.035);
+    }
+
+    .project-card__media::before {
+      position: absolute;
+      bottom: -13%;
+      left: 50%;
+      width: 64%;
+      height: 83%;
+      background: rgba(255, 255, 255, .43);
+      clip-path: polygon(50% 0, 100% 28%, 100% 100%, 0 100%, 0 28%);
+      content: "";
+      transform: translateX(-50%);
+      transition: transform .45s ease;
+    }
+
+    .project-card__media::after {
+      position: absolute;
+      bottom: 19%;
+      left: 50%;
+      width: 20%;
+      height: 22%;
+      border: 1px solid rgba(31, 31, 31, .19);
+      background:
+        linear-gradient(90deg, transparent calc(50% - .5px), rgba(31, 31, 31, .2) 50%, transparent calc(50% + .5px)),
+        linear-gradient(0deg, transparent calc(50% - .5px), rgba(31, 31, 31, .2) 50%, transparent calc(50% + .5px));
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .project-card:hover .project-card__media::before {
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    .project-card:nth-child(3n + 2) .project-card__media {
+      background:
+        radial-gradient(circle at 24% 18%, rgba(255, 255, 255, .58), transparent 32%),
+        linear-gradient(135deg, #cfd0c7 0%, #ebe8df 58%, #b8b7aa 100%);
+    }
+
+    .project-card:nth-child(3n + 3) .project-card__media {
+      background:
+        radial-gradient(circle at 78% 20%, rgba(255, 255, 255, .5), transparent 30%),
+        linear-gradient(135deg, #d9c9b8 0%, #f0e7db 55%, #cbb6a0 100%);
+    }
+
+    .project-card__media.has-photo::before {
+      display: none;
+    }
+
+    .project-card__media.has-photo::after {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      width: auto;
+      height: auto;
+      border: 0;
+      background: linear-gradient(180deg, rgba(15, 15, 15, .3) 0%, transparent 35%, transparent 68%, rgba(15, 15, 15, .34) 100%);
+      content: "";
+      transform: none;
+    }
+
+    .project-card__media-label {
+      position: absolute;
+      top: 16px;
+      left: 17px;
+      z-index: 4;
+      padding: 6px 10px;
+      border-radius: 50px;
+      color: #37332e;
+      background: rgba(255, 255, 255, .82);
+      font-size: .54rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .project-card__count {
+      position: absolute;
+      top: 16px;
+      right: 17px;
+      z-index: 4;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50px;
+      color: var(--white);
+      background: rgba(20, 20, 19, .55);
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      line-height: 1.2;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .project-card__expand {
+      position: absolute;
+      right: 17px;
+      bottom: 16px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 50px;
+      color: var(--white);
+      background: rgba(20, 20, 19, .62);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      line-height: 1.2;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transition: background-color .25s ease, transform .25s ease;
+    }
+
+    .project-card__expand-icon {
+      font-size: .9rem;
+      line-height: 1;
+    }
+
+    .project-card__open {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .project-card__open:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -4px;
+    }
+
+    .project-card:hover .project-card__expand {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-card__body {
+      padding: 20px 21px 22px;
+    }
+
+    .project-card__type {
+      margin-bottom: 7px;
+      color: var(--gray);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .project-card__title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .projects__footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-top: 42px;
+    }
+
+    .projects__status {
+      color: var(--gray);
+      font-size: .78rem;
+    }
+
+    /* Project lightbox */
+    body.lightbox-open {
+      overflow: hidden;
+    }
+
+    .lightbox {
+      width: min(1120px, calc(100vw - 48px));
+      max-width: none;
+      height: min(86vh, 820px);
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: var(--radius);
+      color: var(--white);
+      background: #121211;
+      box-shadow: 0 40px 110px rgba(0, 0, 0, .5);
+    }
+
+    .lightbox[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(13, 13, 12, .84);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox[open]::backdrop {
+      animation: lightbox-backdrop-in .28s ease both;
+    }
+
+    .lightbox__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex: 0 0 auto;
+      padding: 20px 23px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .09);
+      background: #1a1a19;
+    }
+
+    .lightbox__eyebrow {
+      margin-bottom: 5px;
+      color: #c7ad8d;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .lightbox__title {
+      font-size: clamp(1.08rem, 2vw, 1.42rem);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .lightbox__close {
+      display: grid;
+      flex: 0 0 auto;
+      width: 43px;
+      height: 43px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .17);
+      border-radius: 50%;
+      color: var(--white);
+      background: rgba(255, 255, 255, .045);
+      font-size: 1.55rem;
+      line-height: 1;
+      place-items: center;
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .lightbox__close:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .lightbox__stage {
+      position: relative;
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+      background: #0b0b0a;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .lightbox__viewport {
+      position: absolute;
+      inset: 0 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 14px 0;
+    }
+
+    .lightbox__image {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 100%;
+      border-radius: 6px;
+      object-fit: contain;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .34);
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox__nav {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      padding: 0 0 3px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 50%;
+      color: var(--white);
+      background: rgba(255, 255, 255, .055);
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1;
+      place-items: center;
+      transform: translateY(-50%);
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .lightbox__nav:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .lightbox__nav--prev {
+      left: 18px;
+    }
+
+    .lightbox__nav--next {
+      right: 18px;
+    }
+
+    .lightbox__nav:disabled {
+      cursor: default;
+      opacity: .3;
+    }
+
+    .lightbox__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex: 0 0 auto;
+      padding: 16px 23px;
+      border-top: 1px solid rgba(255, 255, 255, .09);
+      background: #1a1a19;
+    }
+
+    .lightbox__caption {
+      margin-bottom: 3px;
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .lightbox__meta {
+      color: rgba(255, 255, 255, .48);
+      font-size: .7rem;
+      line-height: 1.45;
+    }
+
+    .lightbox__video {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      color: #d7bd9d;
+      font-size: .72rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color .2s ease;
+    }
+
+    .lightbox__video:hover {
+      color: var(--white);
+    }
+
+    .lightbox__counter-wrap {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox__demo {
+      padding: 5px 8px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 50px;
+      color: rgba(255, 255, 255, .52);
+      font-size: .55rem;
+      letter-spacing: .06em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .lightbox__counter {
+      min-width: 58px;
+      color: #d2b795;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: right;
+    }
+
+    @keyframes lightbox-backdrop-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Process */
+    .process {
+      border-top: 1px solid var(--line);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      counter-reset: process-step;
+    }
+
+    .step {
+      position: relative;
+      padding: 27px 24px 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      counter-increment: process-step;
+    }
+
+    .step::before {
+      display: grid;
+      width: 50px;
+      height: 50px;
+      place-items: center;
+      margin-bottom: 32px;
+      border: 1px solid rgba(139, 111, 78, .38);
+      border-radius: 50%;
+      color: var(--accent-dark);
+      background: var(--light);
+      content: counter(process-step, decimal-leading-zero);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .step h3 {
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      letter-spacing: -.02em;
+    }
+
+    .step p {
+      color: var(--gray);
+      font-size: .87rem;
+      line-height: 1.65;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 31px 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .price-card:hover {
+      border-color: rgba(139, 111, 78, .3);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+
+    .price-card--hit {
+      border-color: var(--dark);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 96% 5%, rgba(139, 111, 78, .28), transparent 34%),
+        var(--dark);
+      transform: translateY(-12px);
+    }
+
+    .price-card--hit:hover {
+      border-color: var(--accent);
+      box-shadow: 0 26px 60px rgba(31, 31, 31, .2);
+      transform: translateY(-16px);
+    }
+
+    .price-card__badge {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      padding: 6px 12px;
+      border-radius: 50px;
+      color: var(--white);
+      background: var(--accent);
+      font-size: .61rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .price-card__label {
+      color: var(--accent-dark);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .price-card--hit .price-card__label {
+      color: #cbb293;
+    }
+
+    .price-card h3 {
+      max-width: 14ch;
+      margin: 13px 0 13px;
+      padding-right: 25px;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+    .price-card__desc {
+      min-height: 52px;
+      color: var(--gray);
+      font-size: .85rem;
+      line-height: 1.55;
+    }
+
+    .price-card--hit .price-card__desc {
+      color: rgba(255, 255, 255, .62);
+    }
+
+    .price-card__price {
+      margin-top: 26px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+      font-size: 2.45rem;
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+
+    .price-card--hit .price-card__price {
+      border-color: rgba(255, 255, 255, .13);
+    }
+
+    .price-card__price small {
+      color: var(--gray);
+      font-size: .76rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .price-card--hit .price-card__price small {
+      color: rgba(255, 255, 255, .58);
+    }
+
+    .price-card__list {
+      display: grid;
+      gap: 9px;
+      margin: 24px 0 30px;
+      padding: 0;
+      color: var(--gray);
+      font-size: .83rem;
+      list-style: none;
+    }
+
+    .price-card__list li {
+      display: grid;
+      grid-template-columns: 13px 1fr;
+      gap: 8px;
+    }
+
+    .price-card__list li::before {
+      color: var(--accent);
+      content: "—";
+    }
+
+    .price-card--hit .price-card__list {
+      color: rgba(255, 255, 255, .65);
+    }
+
+    .price-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .price-card--hit .btn--outline {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, .28);
+    }
+
+    .price-card--hit .btn--outline:hover {
+      color: var(--dark);
+      border-color: var(--white);
+      background: var(--white);
+    }
+
+    .pricing-note {
+      margin-top: 36px;
+      color: var(--gray);
+      font-size: .76rem;
+      text-align: center;
+    }
+
+    /* CTA */
+    .cta {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+      color: var(--white);
+      background: var(--dark);
+    }
+
+    .cta::before {
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      background: rgba(139, 111, 78, .17);
+      content: "";
+      filter: blur(120px);
+      pointer-events: none;
+    }
+
+    .cta::after {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 80px 80px;
+      content: "";
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, #000, transparent 78%);
+      mask-image: linear-gradient(90deg, #000, transparent 78%);
+    }
+
+    .cta__grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      align-items: start;
+      gap: 72px;
+    }
+
+    .cta .eyebrow {
+      color: #cbb293;
+    }
+
+    .cta h2 {
+      max-width: 12ch;
+      margin-top: 17px;
+      font-size: clamp(2.15rem, 4vw, 3.7rem);
+      font-weight: 700;
+      letter-spacing: -.05em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    .cta__lead {
+      max-width: 39ch;
+      margin-top: 21px;
+      color: rgba(255, 255, 255, .62);
+      font-size: .96rem;
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 22px;
+      margin-top: 38px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list__label {
+      display: block;
+      margin-bottom: 4px;
+      color: rgba(255, 255, 255, .52);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .contact-list a,
+    .contact-list address {
+      color: var(--white);
+      font-size: 1.02rem;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 1.45;
+      transition: color .2s ease;
+    }
+
+    .contact-list a:hover {
+      color: #d3b995;
+    }
+
+    .contact-list__note {
+      color: rgba(255, 255, 255, .42);
+      font-size: .72rem;
+    }
+
+    .cta__form-wrap {
+      padding: 33px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .045);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .form__title {
+      margin-bottom: 6px;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -.025em;
+    }
+
+    .form__subtitle {
+      margin-bottom: 24px;
+      color: rgba(255, 255, 255, .48);
+      font-size: .78rem;
+    }
+
+    .form__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form__field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .form__field--full {
+      grid-column: 1 / -1;
+    }
+
+    .form__label {
+      color: rgba(255, 255, 255, .66);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+    }
+
+    .form__label .req {
+      color: #cfb28e;
+    }
+
+    .form input[type="text"],
+    .form input[type="tel"],
+    .form textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--radius);
+      outline: none;
+      color: var(--white);
+      background: rgba(255, 255, 255, .055);
+      font-size: .9rem;
+      transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+
+    .form textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form input::placeholder,
+    .form textarea::placeholder {
+      color: rgba(255, 255, 255, .3);
+    }
+
+    .form input[type="text"]:hover,
+    .form input[type="tel"]:hover,
+    .form textarea:hover {
+      border-color: rgba(255, 255, 255, .25);
+    }
+
+    .form input[type="text"]:focus,
+    .form input[type="tel"]:focus,
+    .form textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, .08);
+      box-shadow: 0 0 0 3px rgba(139, 111, 78, .22);
+    }
+
+    .form__hint {
+      color: rgba(255, 255, 255, .34);
+      font-size: .65rem;
+      line-height: 1.45;
+    }
+
+    .form__hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form__consent {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      color: rgba(255, 255, 255, .62);
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+
+    .form__consent input {
+      display: grid;
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      border: 1px solid rgba(255, 255, 255, .34);
+      border-radius: 4px;
+      place-items: center;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, .04);
+      cursor: pointer;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+
+    .form__consent input::after {
+      width: 8px;
+      height: 4px;
+      border-bottom: 2px solid var(--dark);
+      border-left: 2px solid var(--dark);
+      content: "";
+      opacity: 0;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .form__consent input:checked {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .form__consent input:checked::after {
+      opacity: 1;
+    }
+
+    .form__consent input:focus-visible {
+      outline-offset: 3px;
+    }
+
+    .form__consent a {
+      color: #d8c0a0;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color .2s ease;
+    }
+
+    .form__consent a:hover {
+      color: var(--white);
+    }
+
+    .form__actions {
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 2px;
+    }
+
+    .form__submit {
+      min-width: 174px;
+    }
+
+    .form__status {
+      grid-column: 1 / -1;
+      min-height: 0;
+      overflow-wrap: anywhere;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+
+    .form__status:not(:empty) {
+      padding: 11px 14px;
+    }
+
+    .form__status.is-loading {
+      border-color: rgba(255, 255, 255, .12);
+      color: rgba(255, 255, 255, .54);
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .form__status.is-success {
+      border-color: rgba(139, 111, 78, .5);
+      color: #e6d3b9;
+      background: rgba(139, 111, 78, .14);
+    }
+
+    .form__status.is-error {
+      border-color: rgba(214, 113, 113, .4);
+      color: #f0c0c0;
+      background: rgba(214, 113, 113, .08);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 33px 0;
+      color: rgba(255, 255, 255, .55);
+      background: #181818;
+      font-size: .76rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer .logo__name {
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .footer__links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      transition: color .2s ease;
+    }
+
+    .footer a:hover {
+      color: var(--white);
+    }
+
+    /* Cookie consent */
+    .cookie {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      width: min(calc(100% - 32px), 860px);
+      padding: 18px 20px 18px 23px;
+      border: 1px solid rgba(31, 31, 31, .1);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 22px 60px rgba(31, 31, 31, .16);
+      transform: translateX(-50%);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .cookie p {
+      max-width: 54ch;
+      color: var(--gray);
+      font-size: .74rem;
+      line-height: 1.55;
+    }
+
+    .cookie a {
+      color: var(--accent-dark);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .cookie__actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .cookie .btn--outline {
+      border-color: rgba(31, 31, 31, .2);
+      background: var(--white);
+    }
+
+    @media (max-width: 1120px) {
+      .nav {
+        gap: 20px;
+      }
+
+      .header__inner {
+        gap: 20px;
+      }
+
+      .hero__inner {
+        gap: 38px;
+      }
+
+      .hero__visual {
+        width: min(100%, 370px);
+      }
+
+      .hero__arch {
+        height: 455px;
+      }
+
+      .cta__grid {
+        gap: 44px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .section {
+        padding: 84px 0;
+      }
+
+      .hero {
+        padding: 138px 0 88px;
+      }
+
+      .hero__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__visual {
+        display: none;
+      }
+
+      .hero h1 {
+        max-width: 15ch;
+      }
+
+      .services-grid,
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-card {
+        min-height: 250px;
+      }
+
+      .service-card__icon {
+        margin-bottom: 34px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .price-card--hit {
+        transform: none;
+      }
+
+      .price-card--hit:hover {
+        transform: translateY(-4px);
+      }
+
+      .cta {
+        padding: 84px 0;
+      }
+
+      .cta__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .cta__lead,
+      .cta h2 {
+        max-width: 20ch;
+      }
+
+      .contact-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .cta__form-wrap {
+        max-width: 760px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: min(calc(100% - 32px), var(--container));
+      }
+
+      .header__inner {
+        min-height: 68px;
+        gap: 12px;
+      }
+
+      .logo__name {
+        font-size: 1.1rem;
+        letter-spacing: .045em;
+      }
+
+      .logo__desc {
+        display: none;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .header__phone {
+        padding: 9px 12px;
+        font-size: .76rem;
+      }
+
+      .hero {
+        padding: 122px 0 72px;
+      }
+
+      .hero h1 {
+        margin-top: 19px;
+        margin-bottom: 21px;
+        font-size: clamp(2.55rem, 11vw, 3.7rem);
+      }
+
+      .hero__lead {
+        font-size: .96rem;
+        line-height: 1.65;
+      }
+
+      .hero__actions {
+        align-items: stretch;
+        flex-direction: column;
+        margin-top: 29px;
+      }
+
+      .hero__actions .btn {
+        width: 100%;
+      }
+
+      .hero__actions .btn--outline {
+        margin-top: 12px;
+        margin-left: 0;
+      }
+
+      .hero__meta {
+        gap: 10px 17px;
+        margin-top: 31px;
+        padding-top: 20px;
+        font-size: .73rem;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      section[id] {
+        scroll-margin-top: 82px;
+      }
+
+      .section-head {
+        display: block;
+        margin-bottom: 34px;
+      }
+
+      .section-head h2 {
+        margin-top: 13px;
+        font-size: clamp(1.95rem, 8vw, 2.65rem);
+      }
+
+      .section-head__text {
+        max-width: 46ch;
+        margin-top: 17px;
+        font-size: .9rem;
+      }
+
+      .projects-head-note {
+        margin-top: 14px;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .steps,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 0;
+      }
+
+      .service-card__icon {
+        margin-bottom: 30px;
+      }
+
+      .project-card__media {
+        aspect-ratio: 16 / 11;
+      }
+
+      .project-card__media-label {
+        top: 12px;
+        left: 12px;
+        padding: 5px 9px;
+        font-size: .5rem;
+      }
+
+      .project-card__count {
+        top: 12px;
+        right: 12px;
+        padding: 5px 9px;
+        font-size: .52rem;
+      }
+
+      .project-card__expand {
+        right: 12px;
+        bottom: 12px;
+        padding: 6px 10px;
+        font-size: .58rem;
+      }
+
+      .lightbox {
+        width: 100vw;
+        max-width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .lightbox__head {
+        gap: 14px;
+        padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      }
+
+      .lightbox__eyebrow {
+        font-size: .53rem;
+      }
+
+      .lightbox__title {
+        font-size: 1.02rem;
+      }
+
+      .lightbox__close {
+        width: 39px;
+        height: 39px;
+        font-size: 1.35rem;
+      }
+
+      .lightbox__viewport {
+        inset: 0 10px;
+        padding: 8px 0;
+      }
+
+      .lightbox__nav {
+        width: 40px;
+        height: 40px;
+        background: rgba(15, 15, 14, .72);
+        font-size: 1.55rem;
+      }
+
+      .lightbox__nav--prev {
+        left: 10px;
+      }
+
+      .lightbox__nav--next {
+        right: 10px;
+      }
+
+      .lightbox__foot {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding: 13px 16px calc(13px + env(safe-area-inset-bottom));
+      }
+
+      .lightbox__caption {
+        font-size: .82rem;
+      }
+
+      .lightbox__meta {
+        font-size: .65rem;
+      }
+
+      .lightbox__counter-wrap {
+        margin-left: auto;
+        gap: 9px;
+      }
+
+      .lightbox__counter {
+        min-width: 54px;
+        font-size: .72rem;
+      }
+
+      .lightbox__demo {
+        font-size: .5rem;
+      }
+
+      .pricing-grid {
+        gap: 16px;
+      }
+
+      .price-card--hit {
+        transform: none;
+      }
+
+      .cta {
+        padding: 70px 0;
+      }
+
+      .cta__grid {
+        gap: 32px;
+      }
+
+      .cta h2 {
+        max-width: 14ch;
+        font-size: clamp(2rem, 9vw, 2.85rem);
+      }
+
+      .cta__lead {
+        max-width: 42ch;
+        font-size: .9rem;
+      }
+
+      .contact-list {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        margin-top: 28px;
+      }
+
+      .cta__form-wrap {
+        padding: 23px 18px;
+      }
+
+      .form__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form input[type="text"],
+      .form input[type="tel"],
+      .form textarea {
+        font-size: 16px;
+      }
+
+      .form__field--full,
+      .form__consent,
+      .form__actions,
+      .form__status {
+        grid-column: auto;
+      }
+
+      .form__consent {
+        grid-template-columns: 18px minmax(0, 1fr);
+      }
+
+      .form__actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .form__submit {
+        width: 100%;
+      }
+
+      .footer__inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cookie {
+        bottom: 12px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+        padding: 16px;
+      }
+
+      .cookie__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header__phone {
+        padding: 8px 10px;
+        font-size: .71rem;
+      }
+
+      .logo__name {
+        font-size: 1rem;
+      }
+
+      .cookie__actions {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__meta {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox__demo {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .btn:hover,
+      .service-card:hover,
+      .project-card:hover,
+      .price-card:hover {
+        transform: none;
+      }
+
+      .project-card:hover .project-card__image {
+        transform: none;
+      }
+
+      .project-card:hover .project-card__expand {
+        transform: none;
+      }
+
+      .lightbox__close:hover {
+        transform: none;
+      }
+
+      .lightbox__nav:hover {
+        transform: translateY(-50%);
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-  <!-- ================= ШАПКА ================= -->
-  <header>
-    <div class="container header-inner">
-      <div class="logo">ДОМ<span>ПРОЕКТ</span></div>
-      <nav>
-        <ul>
-          <li><a href="#services">Услуги</a></li>
-          <li><a href="#catalog">Каталог</a></li>
-          <li><a href="#about">Об архитекторе</a></li>
-          <li><a href="#process">Как работаем</a></li>
-          <li><a href="#pricing">Цены</a></li>
-          <li><a href="#contact">Контакты</a></li>
-        </ul>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="ДОМПРОЕКТ — на главную">
+        <span class="logo__name">ДОМ<span>ПРОЕКТ</span></span>
+        <span class="logo__desc">архитектурная студия · Минск</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#projects">Проекты</a>
+        <a href="#process">Как работаем</a>
+        <a href="#prices">Цены</a>
+        <a href="#contacts">Контакты</a>
       </nav>
-      <div class="header-phone">
-        <svg class="icon" viewBox="0 0 24 24">
-          <path
-            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-          </path>
-        </svg>
-        <a href="tel:+375296044222"><span>+375 (29) 604-42-22</span></a>
-      </div>
+
+      <a class="header__phone" href="tel:+375296044222">+375 (29) 604-42-22</a>
     </div>
   </header>
 
-  <!-- ================= ГЕРОЙ ================= -->
-  <section class="hero">
-    <div class="container hero-content">
-      <h1>Проектируем коттеджи, <br>в которых хочется <em>жить</em></h1>
-      <p>Архитектурное проектирование и дизайн интерьера частных домов в Минске и Минской области. От первой идеи до
-        авторского надзора за стройкой.</p>
-      <div class="hero-buttons">
-        <a href="#contact" class="btn btn-primary">Обсудить проект</a>
-        <a href="#catalog" class="btn btn-outline">Смотреть каталог</a>
-      </div>
-    </div>
-  </section>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Архитектурная студия · Минск</p>
+          <h1 id="hero-title">Проектируем коттеджи, <span>в которых хочется жить</span></h1>
+          <p class="hero__lead">Проектирование домов и дизайн интерьера в Минске и Минской области. От первой идеи и планировки — до рабочей документации и авторского надзора на стройке.</p>
 
-  <!-- ================= УСЛУГИ ================= -->
-  <section class="services" id="services">
-    <div class="container">
-      <h2 class="section-title">Что мы делаем</h2>
-      <p class="section-sub">Полный цикл: от планировки участка до последнего светильника в интерьере.</p>
-      <div class="services-grid">
-        <div class="service-card">
-          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 21h18M3 10l9-7 9 7M5 10v11M19 10v11M9 21v-6a1 1 0 011-1h4a1 1 0 011 1v6" />
-          </svg>
-          <h3>Архитектурное проектирование</h3>
-          <p>Индивидуальный проект коттеджа с учётом участка и образа жизни семьи. Планы, фасады, разрезы, визуализация.
-          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contacts">Обсудить проект</a>
+            <a class="btn btn--outline" href="#projects">Смотреть работы</a>
+          </div>
+
+          <div class="hero__meta" aria-label="Направления работы">
+            <span>Коттеджи и загородные дома</span>
+            <span>Интерьеры</span>
+            <span>Авторский надзор</span>
+          </div>
         </div>
-        <div class="service-card">
-          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 18v3M20 18v3M4 18h16M6 18v-6a2 2 0 012-2h8a2 2 0 012 2v6M8 10V6a2 2 0 012-2h4a2 2 0 012 2v4" />
-          </svg>
-          <h3>Дизайн интерьера</h3>
-          <p>Планировочные решения, 3D-визуализация, рабочие чертежи, подбор материалов и мебели.</p>
-        </div>
-        <div class="service-card">
-          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22c-4.97 0-9-4.03-9-9 0-4.97 4.03-9 9-9s9 4.03 9 9c0 4.97-4.03 9-9 9zM12 2v20M2 12h20" />
-          </svg>
-          <h3>Ландшафт и благоустройство</h3>
-          <p>Посадка дома на участок, террасы, дорожки, озеленение.</p>
-        </div>
-        <div class="service-card">
-          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
-          </svg>
-          <h3>Авторский надзор</h3>
-          <p>Сопровождаем стройку и отделку, чтобы результат совпал с проектом.</p>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__arch">
+            <div class="hero__arch-head">
+              <span>Домпроект</span>
+              <span>01 / 26</span>
+            </div>
+            <div class="hero__house">
+              <span class="hero__window"></span>
+              <span class="hero__door"></span>
+            </div>
+            <div class="hero__arch-foot">
+              <span>Архитектура с характером</span>
+              <span>BY</span>
+            </div>
+          </div>
+          <div class="hero__chip">
+            <strong>Минск</strong>
+            <span>и Минская область</span>
+          </div>
+          <span class="hero__side-note">пространство / свет / форма</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= КАТАЛОГ ПРОЕКТОВ ================= -->
-  <section class="catalog" id="catalog">
-    <div class="container">
-      <h2 class="section-title">Каталог проектов</h2>
-      <p class="section-sub">Выбери стилистику дома, затем планировку. Каждый проект адаптируется под ваш участок и
-        бюджет.</p>
-
-      <div class="catalog-grid" id="catalogGrid">
-
-        <!-- Карточка 1: Проект #747 -->
-        <div class="catalog-card">
-          <div class="catalog-img-wrap"
-            data-gallery='["projects/747/cover.jpg", "projects/747/1.jpg", "projects/747/2.jpg", "projects/747/3.jpg", "projects/747/4.jpg", "projects/747/5.jpg", "projects/747/6.jpg", "projects/747/plan.jpg"]'>
-            <div class="catalog-slider">
-              <img src="projects/747/cover.jpg" alt="Проект 747 — обложка" class="catalog-img active">
-              <img src="projects/747/1.jpg" alt="Проект 747 — вид 1" class="catalog-img" loading="lazy">
-              <img src="projects/747/2.jpg" alt="Проект 747 — вид 2" class="catalog-img" loading="lazy">
-              <img src="projects/747/3.jpg" alt="Проект 747 — вид 3" class="catalog-img" loading="lazy">
-              <img src="projects/747/4.jpg" alt="Проект 747 — вид 4" class="catalog-img" loading="lazy">
-              <img src="projects/747/5.jpg" alt="Проект 747 — вид 5" class="catalog-img" loading="lazy">
-              <img src="projects/747/6.jpg" alt="Проект 747 — вид 6" class="catalog-img" loading="lazy">
-              <img src="projects/747/plan.jpg" alt="Проект 747 — планировка" class="catalog-img" loading="lazy">
-            </div>
-            <button class="slider-arrow prev" aria-label="Предыдущее фото">‹</button>
-            <button class="slider-arrow next" aria-label="Следующее фото">›</button>
-            <div class="slider-dots"></div>
-            <span class="catalog-badge">Модерн</span>
+    <section class="section section--white" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Что мы делаем</p>
+            <h2 id="services-title">Полный цикл — от участка до готового интерьера</h2>
           </div>
-          <div class="catalog-info">
-            <h3>Проект #747</h3>
-            <div class="catalog-meta">
-              <span>200 м²</span>
-              <span>1 этаж</span>
-              <span>4 спальни</span>
-            </div>
-          </div>
+          <p class="section-head__text">Берём на себя архитектуру, инженерию и визуальный язык дома, чтобы решения были цельными, а стройка — предсказуемой.</p>
         </div>
 
-        <!-- Карточка 2: Комфортный дом -->
-        <div class="catalog-card">
-          <div class="catalog-img-wrap" data-gallery='["projects/200/cover.jpg"]'>
-            <div class="catalog-slider">
-              <img src="projects/200/cover.jpg" alt="Комфортный дом — фасад" class="catalog-img active">
-            </div>
-            <button class="slider-arrow prev" aria-label="Предыдущее фото">‹</button>
-            <button class="slider-arrow next" aria-label="Следующее фото">›</button>
-            <div class="slider-dots"></div>
-            <span class="catalog-badge">Модерн</span>
-          </div>
-          <div class="catalog-info">
-            <h3>Комфортный дом</h3>
-            <div class="catalog-meta">
-              <span>271 м²</span>
-              <span>1 этаж</span>
-              <span>4 спальни</span>
-            </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-card__num">01</span>
+            <span class="service-card__icon" aria-hidden="true">🏛️</span>
+            <h3>Архитектурное проектирование</h3>
+            <p>Коттеджи и загородные дома: посадка на участок, планировки, фасады и полный комплект чертежей.</p>
+          </article>
 
-          </div>
-        </div>
+          <article class="service-card">
+            <span class="service-card__num">02</span>
+            <span class="service-card__icon" aria-hidden="true">🛋️</span>
+            <h3>Дизайн интерьера</h3>
+            <p>Продуманные сценарии жизни, визуализации, подбор материалов и авторский надзор за реализацией.</p>
+          </article>
 
-        <!-- Карточка 3: Простой дом -->
-        <div class="catalog-card">
-          <div class="catalog-img-wrap" data-gallery='["projects/200/cover.jpg"]'>
-            <div class="catalog-slider">
-              <img src="projects/200/cover.jpg" alt="Простой дом — фасад" class="catalog-img active">
-            </div>
-            <button class="slider-arrow prev" aria-label="Предыдущее фото">‹</button>
-            <button class="slider-arrow next" aria-label="Следующее фото">›</button>
-            <div class="slider-dots"></div>
-            <span class="catalog-badge">Модерн</span>
-          </div>
-          <div class="catalog-info">
-            <h3>Простой дом</h3>
-            <div class="catalog-meta">
-              <span>102 м²</span>
-              <span>1 этаж</span>
-              <span>3 спальни</span>
-            </div>
-          </div>
-        </div>
+          <article class="service-card">
+            <span class="service-card__num">03</span>
+            <span class="service-card__icon" aria-hidden="true">🌿</span>
+            <h3>Ландшафт и благоустройство</h3>
+            <p>Связываем дом с участком: террасы, дорожки, озеленение и зоны отдыха в единой архитектуре.</p>
+          </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ОБ АРХИТЕКТОРЕ ================= -->
-  <section class="about" id="about" style="background: var(--white);">
-    <div class="container about-grid">
-      <div class="about-text">
-        <h2 class="section-title">Аленчиков Роман</h2>
-        <p>Архитектор, основатель мастерской. Разрабатываю проекты коттеджей и бань в Минске и области. Веду
-          YouTube-канал о проектировании, консультирую по строительству.</p>
-        <div class="about-links">
-          <a href="https://instagram.com/architect_alenchikov" target="_blank" rel="noopener" class="btn btn-outline"
-            style="padding: 10px 20px; font-size: 0.9rem;">
-            <svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            Instagram
-          </a>
-          <a href="https://youtube.com/@domolen" target="_blank" rel="noopener" class="btn btn-outline"
-            style="padding: 10px 20px; font-size: 0.9rem;">
-            <svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
-              </path>
-              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-            </svg>
-            YouTube
-          </a>
+          <article class="service-card">
+            <span class="service-card__num">04</span>
+            <span class="service-card__icon" aria-hidden="true">📐</span>
+            <h3>Авторский надзор</h3>
+            <p>Сопровождаем строителей и проверяем соответствие объекта проекту — от фундамента до отделки.</p>
+          </article>
         </div>
       </div>
-      <div class="about-photo">
+    </section>
+
+    <section class="section section--light" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Портфолио</p>
+            <h2 id="projects-title">Проекты, в которых уже живут</h2>
+          </div>
+          <div>
+            <p class="section-head__text">Реализованные проекты и визуализации. Откройте карточку, чтобы посмотреть фотографии и планировку.</p>
+            <p class="projects-head-note" id="projectsStatus" aria-live="polite">Показано 6 из 21 проекта</p>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Резервная разметка для браузеров без JavaScript. С включённым JS карточки строятся из массива PROJECTS в конце страницы. -->
+          <article class="project-card">
+            <div class="project-card__media" aria-hidden="true"><span class="project-card__media-label">фото проекта</span></div>
+            <div class="project-card__body">
+              <p class="project-card__type">Проект 01</p>
+              <h3 class="project-card__title">Фото проекта — 200 м²</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media" aria-hidden="true"><span class="project-card__media-label">фото проекта</span></div>
+            <div class="project-card__body">
+              <p class="project-card__type">Проект 02</p>
+              <h3 class="project-card__title">Фото проекта — 57 м²</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media" aria-hidden="true"><span class="project-card__media-label">фото проекта</span></div>
+            <div class="project-card__body">
+              <p class="project-card__type">Проект 03</p>
+              <h3 class="project-card__title">Фото проекта — 140 м²</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media" aria-hidden="true"><span class="project-card__media-label">фото проекта</span></div>
+            <div class="project-card__body">
+              <p class="project-card__type">Проект 04</p>
+              <h3 class="project-card__title">Фото проекта — 80 м²</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media" aria-hidden="true"><span class="project-card__media-label">фото проекта</span></div>
+            <div class="project-card__body">
+              <p class="project-card__type">Проект 05</p>
+              <h3 class="project-card__title">Фото проекта — 102 м²</h3>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media" aria-hidden="true"><span class="project-card__media-label">фото проекта</span></div>
+            <div class="project-card__body">
+              <p class="project-card__type">Проект 06</p>
+              <h3 class="project-card__title">Фото проекта — 133 м²</h3>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects__footer">
+          <button class="btn btn--outline" id="loadMoreProjects" type="button" aria-controls="projectsGrid" hidden>Показать ещё</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Как проходит работа</p>
+            <h2 id="process-title">Понятный путь от знакомства до реализации</h2>
+          </div>
+          <p class="section-head__text">На каждом этапе фиксируем результат и согласовываем решения — вы всегда понимаете, что происходит с проектом.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <h3>Знакомство</h3>
+            <p>Обсуждаем участок, образ жизни семьи, бюджет и сроки. Определяем задачу и формат дальнейшей работы.</p>
+          </article>
+
+          <article class="step">
+            <h3>Концепция</h3>
+            <p>Предлагаем планировку, объёмно-пространственное решение и визуальный язык будущего дома или интерьера.</p>
+          </article>
+
+          <article class="step">
+            <h3>Проект</h3>
+            <p>Готовим рабочую документацию, спецификации и визуализации, достаточные для строительства и отделки.</p>
+          </article>
+
+          <article class="step">
+            <h3>Реализация</h3>
+            <p>Сопровождаем стройку и отделку, отвечаем на вопросы подрядчиков и следим за соответствием проекту.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Цены</p>
+            <h2 id="prices-title">Прозрачная стоимость на старте</h2>
+          </div>
+          <p class="section-head__text">Стоимость зависит от площади, сложности участка и состава работ. Точную смету называем после знакомства с задачей.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <p class="price-card__label">Старт проекта</p>
+            <h3>Эскизный проект</h3>
+            <p class="price-card__desc">Чтобы проверить идею дома и понять планировку до разработки документации.</p>
+            <div class="price-card__price">от 30 <small>руб./м²</small></div>
+            <ul class="price-card__list">
+              <li>Планировочные решения</li>
+              <li>Фасадная концепция</li>
+              <li>3D-визуализация</li>
+            </ul>
+            <a class="btn btn--outline" href="#contacts">Обсудить проект</a>
+          </article>
+
+          <article class="price-card price-card--hit">
+            <span class="price-card__badge">Хит</span>
+            <p class="price-card__label">Чаще всего выбирают</p>
+            <h3>Архитектурный проект</h3>
+            <p class="price-card__desc">Полноценная база для строительства дома под ключ.</p>
+            <div class="price-card__price">от 70 <small>руб./м²</small></div>
+            <ul class="price-card__list">
+              <li>Всё из эскизного проекта</li>
+              <li>Рабочие чертежи для стройки</li>
+              <li>Ведомости и спецификации</li>
+            </ul>
+            <a class="btn btn--primary" href="#contacts">Выбрать проект</a>
+          </article>
+
+          <article class="price-card">
+            <p class="price-card__label">Внутреннее пространство</p>
+            <h3>Дизайн интерьера</h3>
+            <p class="price-card__desc">Целостный интерьер с проработкой деталей и материалов.</p>
+            <div class="price-card__price">от 40 <small>руб./м²</small></div>
+            <ul class="price-card__list">
+              <li>Планировка и концепция</li>
+              <li>Визуализации и материалы</li>
+              <li>Рабочие чертежи</li>
+            </ul>
+            <a class="btn btn--outline" href="#contacts">Обсудить интерьер</a>
+          </article>
+        </div>
+
+        <p class="pricing-note">Цены указаны в белорусских рублях за квадратный метр и не являются публичной офертой. Итоговая стоимость фиксируется в договоре.</p>
+      </div>
+    </section>
+
+    <section class="cta" id="contacts" aria-labelledby="contacts-title">
+      <div class="container cta__grid">
         <div>
-          <svg class="icon-lg" style="width: 80px; height: 80px;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 21h18M3 10l9-7 9 7M5 10v11M19 10v11M9 21v-6a1 1 0 011-1h4a1 1 0 011 1v6" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
+          <p class="eyebrow">Контакты</p>
+          <h2 id="contacts-title">Обсудим ваш будущий дом?</h2>
+          <p class="cta__lead">Оставьте заявку — свяжемся, зададим несколько вопросов и предложим удобное время для первого разговора. Это ни к чему не обязывает.</p>
 
-  <!-- ================= ПРОЦЕСС ================= -->
-  <section class="process" id="process">
-    <div class="container">
-      <h2 class="section-title">Как проходит работа</h2>
-      <p class="section-sub">Прозрачный процесс без сюрпризов в смете и сроках.</p>
-      <div class="process-steps">
-        <div class="step">
-          <h3>Знакомство</h3>
-          <p>Встречаемся на участке или онлайн. Обсуждаем участок, бюджет, состав семьи.</p>
-        </div>
-        <div class="step">
-          <h3>Концепция</h3>
-          <p>Предлагаем 1–2 варианта планировки и объёмного решения.</p>
-        </div>
-        <div class="step">
-          <h3>Проект</h3>
-          <p>Разрабатываем полный комплект чертежей и 3D-визуализацию.</p>
-        </div>
-        <div class="step">
-          <h3>Реализация</h3>
-          <p>Помогаем с подрядчиками и материалами. Авторский надзор.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ЦЕНЫ ================= -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <h2 class="section-title">Стоимость</h2>
-      <p class="section-sub">Ориентиры по ценам. Точная стоимость фиксируется в договоре.</p>
-      <div class="price-grid">
-        <div class="price-card">
-          <h3>Эскизный проект</h3>
-          <div class="price-value">от 30 <small>руб./м²</small></div>
-          <ul>
-            <li>Планировки этажей</li>
-            <li>Фасады и разрезы</li>
-            <li>Генплан участка</li>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-list__label">Телефон</span>
+              <a href="tel:+375296044222">+375 (29) 604-42-22</a>
+            </li>
+            <li>
+              <span class="contact-list__label">Email</span>
+              <a href="mailto:6044222@gmail.com">6044222@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-list__label">Студия</span>
+              <address>г. Минск, ул. Шугаева, 19к2</address>
+              <span class="contact-list__note">Пн–пт, 8:00–18:00. Встречи — по предварительной договорённости.</span>
+            </li>
           </ul>
         </div>
-        <div class="price-card featured">
-          <h3>Архитектурный проект</h3>
-          <div class="price-value">от 70 <small>руб./м²</small></div>
-          <ul>
-            <li>Полный комплект АР</li>
-            <li>3D-визуализация</li>
-            <li>Конструктивные решения</li>
-            <li>Смета на стройку</li>
-          </ul>
-        </div>
-        <div class="price-card">
-          <h3>Дизайн интерьера</h3>
-          <div class="price-value">от 40 <small>руб./м²</small></div>
-          <ul>
-            <li>Планировка</li>
-            <li>3D всех помещений</li>
-            <li>Рабочие чертежи</li>
-            <li>Ведомость отделки</li>
-          </ul>
+
+        <div class="cta__form-wrap">
+          <p class="form__title">Оставьте заявку</p>
+          <p class="form__subtitle">Перезвоним в рабочее время: пн–пт, 8:00–18:00.</p>
+
+          <form class="form" id="leadForm" action="#contacts" method="post">
+            <div class="form__grid">
+              <div class="form__field">
+                <label class="form__label" for="name">Имя <span class="req" aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться" aria-required="true">
+              </div>
+
+              <div class="form__field">
+                <label class="form__label" for="phone">Телефон <span class="req" aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" required minlength="7" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="+375 (29) 604-42-22" aria-required="true">
+              </div>
+
+              <div class="form__field form__field--full">
+                <label class="form__label" for="message">О проекте</label>
+                <textarea id="message" name="message" maxlength="1000" rows="3" placeholder="Расскажите об участке, площади или задаче — необязательно"></textarea>
+              </div>
+
+              <div class="form__field form__field--full">
+                <label class="form__label" for="promo">Промокод</label>
+                <input id="promo" name="promo" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Например, PARTNER01">
+                <span class="form__hint">Если вас рекомендовал партнёр — укажите его код.</span>
+              </div>
+
+              <div class="form__hp" aria-hidden="true">
+                <label for="website">Сайт</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+              </div>
+
+              <label class="form__consent">
+                <input id="consent" name="consent" type="checkbox" value="yes" required aria-required="true">
+                <span>Даю согласие на обработку персональных данных для ответа на заявку и учёта промокода/источника, а также на их трансграничную передачу сервисам Google и Telegram в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+
+              <div class="form__actions">
+                <button class="btn btn--primary form__submit" id="submitBtn" type="submit">Отправить</button>
+              </div>
+
+              <div class="form__status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- ================= CTA / КОНТАКТЫ ================= -->
-  <section class="cta" id="contact">
-    <div class="container">
-      <h2 class="section-title">Обсудим ваш дом?</h2>
-      <p class="section-sub">Оставьте телефон — перезвоним в течение рабочего дня.</p>
-
-      <form class="cta-form" id="leadForm">
-        <input type="text" name="name" placeholder="Ваше имя" required>
-        <input type="tel" name="phone" id="phoneInput" placeholder="+375 (__) ___-__-__" required inputmode="tel"
-          autocomplete="tel">
-        <input type="text" name="message" placeholder="Комментарий (необязательно)">
-        <input type="text" name="promo" placeholder="Промокод (если есть)" maxlength="20" autocomplete="off">
-        <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px"
-          aria-hidden="true">
-
-        <label class="consent-label">
-          <input type="checkbox" name="consent" id="consentCheck" required>
-          <span>
-            Я даю согласие на обработку моих персональных данных
-            (имя, телефон, комментарий) в соответствии с
-            <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>.
-          </span>
-        </label>
-
-        <button type="submit" class="btn btn-primary">Отправить</button>
-      </form>
-
-      <div id="formStatus" style="margin-top:20px;font-weight:600"></div>
-
-      <div class="contact-info">
-        <a href="tel:+375296044222">
-          <svg class="icon" viewBox="0 0 24 24">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-            </path>
-          </svg>
-          +375 (29) 604-42-22
-        </a>
-        <a href="mailto:6044222@gmail.com">
-          <svg class="icon" viewBox="0 0 24 24">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-          6044222@gmail.com
-        </a>
-        <span>
-          <svg class="icon" viewBox="0 0 24 24">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          Минск, ул. Шугаева, 19к2
-        </span>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year">2026</span> ДОМПРОЕКТ. Все права защищены.</span>
+      <div class="footer__links">
+        <a href="privacy.html">Политика обработки персональных данных</a>
+        <a href="#top">Наверх ↑</a>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= ПОДВАЛ ================= -->
-  <footer>
-    <div class="container">
-      © 2026 ДОМПРОЕКТ. Проектирование коттеджей и дизайн интерьера в Минске.
-      <br><br>
-      <a href="privacy.html">Политика обработки персональных данных</a>
     </div>
   </footer>
 
-  <!-- ================= ЛАЙТБОКС ================= -->
-  <div id="lightbox" class="lightbox">
-    <button class="lightbox-close" aria-label="Закрыть">×</button>
-    <button class="lightbox-arrow prev" aria-label="Назад">‹</button>
-    <img src="" alt="Просмотр проекта" class="lightbox-img" id="lightboxImg">
-    <button class="lightbox-arrow next" aria-label="Вперед">›</button>
-    <div class="lightbox-counter" id="lightboxCounter"></div>
+  <dialog class="lightbox" id="projectLightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox__head">
+      <div>
+        <p class="lightbox__eyebrow">Портфолио проекта</p>
+        <h2 class="lightbox__title" id="lightboxTitle">Проект</h2>
+      </div>
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Закрыть галерею">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="lightbox__stage" id="lightboxStage">
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Предыдущее фото">
+        <span aria-hidden="true">&lsaquo;</span>
+      </button>
+
+      <div class="lightbox__viewport">
+        <img class="lightbox__image" id="lightboxImage" alt="" draggable="false">
+      </div>
+
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Следующее фото">
+        <span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </div>
+
+    <div class="lightbox__foot">
+      <div>
+        <p class="lightbox__caption" id="lightboxCaption">Фото</p>
+        <p class="lightbox__meta" id="lightboxMeta"></p>
+        <a class="lightbox__video" id="lightboxVideo" href="#" target="_blank" rel="noopener noreferrer" hidden>Смотреть видео проекта <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="lightbox__counter-wrap">
+        <span class="lightbox__demo" id="lightboxDemo">демо-изображение</span>
+        <p class="lightbox__counter" id="lightboxCounter" aria-live="polite">1 / 1</p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cookie" id="cookieBanner" role="region" aria-label="Согласие на использование аналитики" hidden>
+    <p>Мы используем необходимые технические данные (localStorage) для работы сайта и атрибуции заявок. Аналитику Яндекс.Метрики подключаем только с вашего согласия. <a href="privacy.html">Подробнее</a></p>
+    <div class="cookie__actions">
+      <button class="btn btn--outline btn--small" type="button" data-cookie-choice="necessary">Только необходимые</button>
+      <button class="btn btn--primary btn--small" type="button" data-cookie-choice="all">Принять аналитику</button>
+    </div>
   </div>
 
-  <!-- ========== ЯНДЕКС.МЕТРИКА ========== -->
   <script>
-    (function (m, e, t, r, i, k, a) {
-      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
-      m[i].l = 1 * new Date(); k = e.createElement(t), a = e.getElementsByTagName(t)[0],
-        k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-    })
-      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-    ym(00000000, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    (function () {
+      'use strict';
+
+      // Интеграции. Уведомления Telegram отправляет Apps Script:
+      // токен бота не должен попадать в публичный код сайта.
+      const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxc2l1I0BLuwM-HpxymAmVEkfQG8zqGeILA2DxK7Flqss9CX5tvR3fRdwrD8S01WMIW/exec';
+      const YM_ID = 0; // ⚠️ ЗАМЕНИТЬ: номер счётчика Яндекс.Метрики; 0 — аналитика отключена
+
+      const ATTR_KEY = 'dp_attribution_v1';
+      const COOKIE_KEY = 'dp_analytics_consent_v1';
+      const ATTR_TTL = 90 * 24 * 60 * 60 * 1000;
+      const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+      const sheetsReady = /^https:\/\/script\.google\.com\//.test(SHEETS_URL) && SHEETS_URL.indexOf('ВСТАВЬТЕ') === -1;
+      const metrikaReady = Number(YM_ID) > 0;
+
+      const header = document.querySelector('.header');
+      const form = document.getElementById('leadForm');
+      const formStatus = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+      const nameInput = document.getElementById('name');
+      const phoneInput = document.getElementById('phone');
+      const promoInput = document.getElementById('promo');
+      const yearNode = document.getElementById('year');
+
+      let isSubmitting = false;
+      let metrikaAllowed = false;
+      let metrikaInitialized = false;
+
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (error) {
+          // Приватный режим или запрет хранилища не должен ломать форму.
+        }
+      }
+
+      function normalizePromo(value) {
+        return String(value || '').trim().toUpperCase().slice(0, 20);
+      }
+
+      function normalizePhone(value) {
+        const trimmed = String(value || '').trim();
+        const digits = trimmed.replace(/\D/g, '');
+
+        if (digits.length === 12 && digits.indexOf('375') === 0) {
+          return '+' + digits;
+        }
+
+        if (digits.length === 11 && digits.indexOf('80') === 0) {
+          return '+375' + digits.slice(2);
+        }
+
+        if (digits.length === 9) {
+          return '+375' + digits;
+        }
+
+        return trimmed;
+      }
+
+      function isValidPhone(value) {
+        const digits = String(value || '').replace(/\D/g, '');
+        return (digits.length === 12 && digits.indexOf('375') === 0)
+          || (digits.length === 11 && digits.indexOf('80') === 0)
+          || digits.length === 9;
+      }
+
+      function readAttribution() {
+        const params = new URLSearchParams(window.location.search);
+        const incomingUtm = {};
+        let hasIncoming = false;
+
+        UTM_KEYS.forEach(function (key) {
+          const value = (params.get(key) || '').trim();
+          if (value) {
+            incomingUtm[key] = value.slice(0, 250);
+            hasIncoming = true;
+          }
+        });
+
+        const incomingPromo = normalizePromo(params.get('promo') || params.get('promocode') || params.get('ref') || '');
+        if (incomingPromo) {
+          hasIncoming = true;
+        }
+
+        let stored = null;
+        try {
+          stored = JSON.parse(safeGet(ATTR_KEY) || 'null');
+        } catch (error) {
+          stored = null;
+        }
+
+        const isStoredFresh = stored && stored.savedAt && (Date.now() - stored.savedAt) < ATTR_TTL;
+        const attribution = isStoredFresh ? {
+          utm: stored.utm || {},
+          promo: normalizePromo(stored.promo || ''),
+          landing: stored.landing || window.location.href,
+          referrer: stored.referrer || '',
+          savedAt: stored.savedAt
+        } : {
+          utm: {},
+          promo: '',
+          landing: window.location.href,
+          referrer: document.referrer || '',
+          savedAt: Date.now()
+        };
+
+        if (hasIncoming) {
+          attribution.utm = Object.assign({}, attribution.utm, incomingUtm);
+          if (incomingPromo) {
+            attribution.promo = incomingPromo;
+          }
+          attribution.landing = window.location.href;
+          attribution.referrer = document.referrer || attribution.referrer || '';
+          attribution.savedAt = Date.now();
+          safeSet(ATTR_KEY, JSON.stringify(attribution));
+        } else if (!isStoredFresh) {
+          safeSet(ATTR_KEY, JSON.stringify(attribution));
+        }
+
+        return attribution;
+      }
+
+      function savePromoAttribution(promo) {
+        if (!promo) {
+          return;
+        }
+
+        try {
+          const stored = JSON.parse(safeGet(ATTR_KEY) || 'null') || {};
+          stored.promo = promo;
+          stored.savedAt = Date.now();
+          stored.landing = stored.landing || window.location.href;
+          safeSet(ATTR_KEY, JSON.stringify(stored));
+        } catch (error) {
+          // Атрибуция не должна блокировать отправку заявки.
+        }
+      }
+
+      const attribution = readAttribution();
+
+      if (promoInput && attribution.promo) {
+        promoInput.value = attribution.promo;
+      }
+
+      if (yearNode) {
+        yearNode.textContent = String(new Date().getFullYear());
+      }
+
+      function updateHeaderState() {
+        if (header) {
+          header.classList.toggle('is-scrolled', window.scrollY > 8);
+        }
+      }
+
+      updateHeaderState();
+      window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+      // Портфолио: 6 карточек сразу, ещё по 6 по кнопке.
+      // Клик по карточке открывает полноэкранную галерею проекта.
+      (function initPortfolio() {
+        const grid = document.getElementById('projectsGrid');
+        const loadMoreBtn = document.getElementById('loadMoreProjects');
+        const projectsStatus = document.getElementById('projectsStatus');
+
+        if (!grid || !loadMoreBtn || !projectsStatus) {
+          return;
+        }
+
+        const INITIAL_VISIBLE = 6;
+        const LOAD_PORTION = 6;
+
+        // Реальные проекты и фотографии из папки projects.
+        // Внутри папки проекта: cover.jpg, 1.jpg, 2.jpg, ... и plan.jpg
+        // (если планов несколько — plan-1.jpg, plan-2.jpg).
+        // cover-thumb.webp — уменьшенная обложка для карточки.
+        const PROJECTS = [
+          { area: 200, folder: '01', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/81uVyG9e26Y' },
+          { area: 57, folder: '02', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/KSUQFM81UPg' },
+          { area: 140, folder: '03', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/UD4-qpnV35o' },
+          { area: 80, folder: '04', files: ['cover', '1', '2', '3', '5', 'plan'], video: 'https://youtu.be/evf4RoCevKQ' },
+          { area: 102, folder: '05', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/Q4FZ7LbTo4Q' },
+          { area: 133, folder: '06', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/CIBdvZsLVME' },
+          { area: 105, folder: '07', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/VcY_Pt_zthc' },
+          { area: 102, folder: '08', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/cZu5HEB9OxY' },
+          { area: 140, folder: '09', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/oHhNhXS0Fdo' },
+          { area: 116, folder: '10', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/gXD5cfaenqs' },
+          { area: 56, folder: '11', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/lsLNGY75Hdg' },
+          { area: 208, folder: '12', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/tHKKx13pqwY' },
+          { area: 75, folder: '13', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/ZBpqI7iBjfE' },
+          { area: 124, folder: '14', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/jvnlJbGQm0U' },
+          { area: 85, folder: '15', files: ['cover', '1', '2', '3', '4', 'plan'] },
+          { area: 196, folder: '16', files: ['cover', '1', '2', '3', 'plan-1', 'plan-2'], video: 'https://youtu.be/Tgj_SlxsFK8' },
+          { area: 219, folder: '17', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/Rs5SGWfGuCA' },
+          { area: 206, folder: '18', files: ['cover', '1', '2', '3', 'plan-1', 'plan-2'], video: 'https://youtu.be/5JlU45qg8o0' },
+          { area: 122, folder: '19', files: ['cover', '1', '2', '3', 'plan-1', 'plan-2'], video: 'https://youtu.be/kXV_Wz6U-Yk' },
+          { area: 54, folder: '20', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/y1q3C0nIxnw' },
+          { area: 94, folder: '21', files: ['cover', '1', '2', '3', '4', 'plan'], video: 'https://youtu.be/xwO8Jw5D5zc' }
+        ];
+
+        const PLACEHOLDER_LABELS = ['Фасад', 'Интерьер', 'Планировка'];
+        const PLACEHOLDER_PALETTES = [
+          { bg: '#f0e8dd', bg2: '#dbc9b5', ink: '#22211e', accent: '#8b6f4e', soft: '#be9f7c', paper: '#fbf7f0' },
+          { bg: '#ecebe5', bg2: '#d4d5c8', ink: '#232420', accent: '#6f7a66', soft: '#aeb6a3', paper: '#f8f7f1' },
+          { bg: '#f3e8e0', bg2: '#e1ccbd', ink: '#28221f', accent: '#9f6d55', soft: '#caa088', paper: '#fcf6f1' },
+          { bg: '#ece8e1', bg2: '#d6cdbf', ink: '#24211e', accent: '#7d6a52', soft: '#b4a083', paper: '#faf6ef' }
+        ];
+
+        const galleryCache = [];
+        let visibleCount = 0;
+        let activeProject = null;
+        let activePhotos = [];
+        let activePhotoIndex = 0;
+        let galleryOpener = null;
+        let swipeStart = null;
+
+        const lightbox = document.getElementById('projectLightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxMeta = document.getElementById('lightboxMeta');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const lightboxDemo = document.getElementById('lightboxDemo');
+        const lightboxVideo = document.getElementById('lightboxVideo');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const lightboxStage = document.getElementById('lightboxStage');
+
+        function escapeXml(value) {
+          return String(value == null ? '' : value).replace(/[&<>"']/g, function (character) {
+            return {
+              '&': '&amp;',
+              '<': '&lt;',
+              '>': '&gt;',
+              '"': '&quot;',
+              "'": '&apos;'
+            }[character];
+          });
+        }
+
+        function placeholderGrid() {
+          let lines = '';
+
+          for (let x = 80; x < 1600; x += 80) {
+            lines += '<line x1="' + x + '" y1="0" x2="' + x + '" y2="1200"/>';
+          }
+
+          for (let y = 80; y < 1200; y += 80) {
+            lines += '<line x1="0" y1="' + y + '" x2="1600" y2="' + y + '"/>';
+          }
+
+          return lines;
+        }
+
+        function facadeArt(c) {
+          return `
+            <circle cx="1220" cy="408" r="202" fill="${c.soft}" opacity=".52"/>
+            <g stroke="${c.ink}" stroke-opacity=".2" stroke-width="2" fill="none">
+              <line x1="790" y1="258" x2="1390" y2="258"/>
+              <line x1="790" y1="248" x2="790" y2="268"/>
+              <line x1="1390" y1="248" x2="1390" y2="268"/>
+              <path d="M1060 289L1080 267L1100 289"/>
+            </g>
+            <path d="M725 882C940 844 1130 870 1485 842" fill="none" stroke="${c.ink}" stroke-opacity=".25" stroke-width="2"/>
+            <path d="M790 882V525L1080 335L1390 528V882Z" fill="${c.ink}" opacity=".95"/>
+            <path d="M790 525L1080 335L1390 528L1336 528L1080 382L842 528Z" fill="${c.accent}"/>
+            <rect x="858" y="565" width="314" height="250" fill="${c.paper}" opacity=".92"/>
+            <g stroke="${c.ink}" stroke-opacity=".48" stroke-width="3">
+              <line x1="1015" y1="565" x2="1015" y2="815"/>
+              <line x1="858" y1="690" x2="1172" y2="690"/>
+            </g>
+            <rect x="1204" y="585" width="126" height="297" fill="${c.accent}" opacity=".5"/>
+            <rect x="1228" y="735" width="74" height="147" fill="${c.ink}" opacity=".45"/>
+            <g stroke="${c.ink}" stroke-opacity=".2" stroke-width="2">
+              <line x1="1310" y1="532" x2="1310" y2="882"/>
+              <line x1="1336" y1="532" x2="1336" y2="882"/>
+              <line x1="1362" y1="532" x2="1362" y2="882"/>
+            </g>
+            <rect x="790" y="868" width="600" height="14" fill="${c.ink}" opacity=".25"/>
+            <g fill="none" stroke="${c.ink}" stroke-opacity=".48" stroke-width="2">
+              <path d="M724 882V657"/>
+              <path d="M724 696c-38-50-40-88 0-118 40 30 38 68 0 118Z" fill="${c.accent}" fill-opacity=".28"/>
+              <path d="M1452 882V700"/>
+              <path d="M1452 731c-30-42-31-72 0-96 31 24 30 54 0 96Z" fill="${c.accent}" fill-opacity=".24"/>
+            </g>
+            <g opacity=".36" stroke="${c.ink}" stroke-width="2">
+              <line x1="790" y1="916" x2="1390" y2="916"/>
+              <line x1="790" y1="907" x2="790" y2="925"/>
+              <line x1="1390" y1="907" x2="1390" y2="925"/>
+            </g>
+          `;
+        }
+
+        function interiorArt(c) {
+          return `
+            <g stroke="${c.ink}" stroke-opacity=".18" stroke-width="2" fill="none">
+              <line x1="680" y1="925" x2="1510" y2="925"/>
+            </g>
+            <g>
+              <rect x="756" y="218" width="624" height="420" fill="${c.paper}" fill-opacity=".52" stroke="${c.ink}" stroke-width="3"/>
+              <rect x="780" y="242" width="576" height="372" fill="${c.soft}" fill-opacity=".34"/>
+              <circle cx="1206" cy="362" r="86" fill="${c.accent}" fill-opacity=".28"/>
+              <path d="M780 520c106-67 190-28 280-10s195-41 296-3v107H780Z" fill="${c.accent}" fill-opacity=".24"/>
+              <path d="M780 547c105-52 205 13 289-8s182-29 287 8" fill="none" stroke="${c.ink}" stroke-opacity=".16" stroke-width="2"/>
+              <line x1="972" y1="242" x2="972" y2="614" stroke="${c.ink}" stroke-width="3" stroke-opacity=".55"/>
+              <line x1="1164" y1="242" x2="1164" y2="614" stroke="${c.ink}" stroke-width="3" stroke-opacity=".55"/>
+              <line x1="780" y1="430" x2="1356" y2="430" stroke="${c.ink}" stroke-width="3" stroke-opacity=".55"/>
+            </g>
+            <ellipse cx="1110" cy="900" rx="400" ry="82" fill="${c.accent}" fill-opacity=".18"/>
+            <g>
+              <rect x="842" y="649" width="476" height="141" rx="18" fill="${c.ink}"/>
+              <rect x="842" y="575" width="476" height="104" rx="18" fill="${c.accent}"/>
+              <rect x="875" y="600" width="132" height="72" rx="12" fill="${c.paper}" fill-opacity=".4"/>
+              <rect x="1024" y="600" width="132" height="72" rx="12" fill="${c.paper}" fill-opacity=".28"/>
+              <rect x="1173" y="600" width="112" height="72" rx="12" fill="${c.paper}" fill-opacity=".4"/>
+              <line x1="864" y1="790" x2="864" y2="830" stroke="${c.ink}" stroke-width="8"/>
+              <line x1="1296" y1="790" x2="1296" y2="830" stroke="${c.ink}" stroke-width="8"/>
+              <ellipse cx="1110" cy="856" rx="155" ry="34" fill="${c.accent}" fill-opacity=".55"/>
+              <ellipse cx="1110" cy="833" rx="155" ry="34" fill="${c.paper}" fill-opacity=".8"/>
+              <line x1="1110" y1="865" x2="1110" y2="892" stroke="${c.ink}" stroke-width="6"/>
+            </g>
+            <g>
+              <line x1="1438" y1="288" x2="1438" y2="634" stroke="${c.ink}" stroke-width="3"/>
+              <path d="M1385 354h106l-20 80h-66Z" fill="${c.accent}" fill-opacity=".7"/>
+              <ellipse cx="1438" cy="290" rx="54" ry="18" fill="${c.accent}" fill-opacity=".12"/>
+              <path d="M1394 678c0-44 14-78 44-94 30 16 44 50 44 94Z" fill="${c.accent}" fill-opacity=".4"/>
+              <rect x="1408" y="734" width="60" height="72" rx="6" fill="${c.ink}" fill-opacity=".75"/>
+            </g>
+            <g fill="none" stroke="${c.ink}" stroke-width="2" stroke-opacity=".26">
+              <path d="M760 938L1210 1010"/>
+              <path d="M928 938L1284 994"/>
+              <path d="M1100 938L1356 979"/>
+            </g>
+            <circle cx="756" cy="318" r="4" fill="${c.accent}"/>
+            <line x1="756" y1="340" x2="756" y2="456" stroke="${c.ink}" stroke-opacity=".2"/>
+          `;
+        }
+
+        function planArt(c) {
+          return `
+            <g transform="translate(704 190)">
+              <rect x="0" y="0" width="806" height="668" fill="${c.paper}" fill-opacity=".55" stroke="${c.ink}" stroke-opacity=".18"/>
+              <g fill="none" stroke="${c.ink}" stroke-width="8" stroke-linejoin="round">
+                <rect x="54" y="52" width="698" height="562"/>
+                <line x1="340" y1="52" x2="340" y2="320"/>
+                <line x1="340" y1="446" x2="340" y2="614"/>
+                <line x1="340" y1="446" x2="556" y2="446"/>
+                <line x1="556" y1="446" x2="556" y2="614"/>
+                <line x1="470" y1="52" x2="470" y2="240"/>
+                <line x1="470" y1="240" x2="752" y2="240"/>
+                <line x1="620" y1="240" x2="620" y2="446"/>
+              </g>
+              <g fill="none" stroke="${c.ink}" stroke-width="3" stroke-opacity=".36">
+                <rect x="92" y="94" width="196" height="126"/>
+                <line x1="92" y1="157" x2="288" y2="157"/>
+                <circle cx="190" cy="157" r="8"/>
+                <rect x="392" y="94" width="42" height="108"/>
+                <rect x="396" y="286" width="70" height="120"/>
+                <rect x="588" y="286" width="126" height="102" rx="8"/>
+              </g>
+              <g fill="${c.ink}" fill-opacity=".56" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="2">
+                <text x="92" y="267">КУХНЯ</text>
+                <text x="392" y="424">ХОЛЛ</text>
+                <text x="586" y="146">СПАЛЬНЯ</text>
+                <text x="590" y="425">ГОСТИНАЯ</text>
+                <text x="96" y="557">ТЕРРАСА</text>
+              </g>
+              <g stroke="${c.accent}" stroke-width="2" stroke-dasharray="8 8" fill="none" opacity=".7">
+                <line x1="54" y1="42" x2="752" y2="42"/>
+                <line x1="54" y1="30" x2="54" y2="54"/>
+                <line x1="752" y1="30" x2="752" y2="54"/>
+                <line x1="770" y1="52" x2="770" y2="614"/>
+              </g>
+              <g transform="translate(704 590)" fill="none" stroke="${c.ink}" stroke-width="2" stroke-opacity=".5">
+                <circle cx="0" cy="0" r="24"/>
+                <path d="M0-32V32M-32 0H32"/>
+                <path d="M0-32l-7 12h14Z" fill="${c.ink}"/>
+              </g>
+            </g>
+          `;
+        }
+
+        function createPlaceholderImage(project, projectIndex, variant) {
+          const c = PLACEHOLDER_PALETTES[projectIndex % PLACEHOLDER_PALETTES.length];
+          const label = PLACEHOLDER_LABELS[variant];
+          const area = escapeXml(project.area + ' м²');
+          const type = escapeXml(projectLabel(project).toUpperCase());
+          const place = project.place ? escapeXml(project.place.toUpperCase()) : '';
+          const art = variant === 0 ? facadeArt(c) : (variant === 1 ? interiorArt(c) : planArt(c));
+
+          const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+              <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="${c.bg}"/>
+                  <stop offset="1" stop-color="${c.bg2}"/>
+                </linearGradient>
+              </defs>
+              <rect width="1600" height="1200" fill="url(#bg)"/>
+              <g stroke="${c.ink}" stroke-opacity=".055" stroke-width="1">${placeholderGrid()}</g>
+              <rect x="70" y="42" width="1460" height="1116" fill="none" stroke="${c.ink}" stroke-opacity=".09"/>
+              <text x="90" y="91" fill="${c.ink}" fill-opacity=".62" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="5">ДОМПРОЕКТ / ПОРТФОЛИО</text>
+              <text x="1510" y="91" fill="${c.accent}" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="4">${escapeXml(label.toUpperCase())} · 0${variant + 1}</text>
+              ${art}
+              <text x="86" y="1074" fill="${c.ink}" font-family="Segoe UI, Arial, sans-serif" font-size="154" font-weight="700" letter-spacing="-8">${area}</text>
+              <text x="92" y="1138" fill="${c.ink}" fill-opacity=".58" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="3">${type}${place ? ' · ' + place : ''}</text>
+              <text x="1510" y="1138" fill="${c.accent}" fill-opacity=".72" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="17" letter-spacing="2">демо-изображение</text>
+            </svg>
+          `;
+
+          return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.replace(/\s{2,}/g, ' '));
+        }
+
+        function projectLabel(project) {
+          const number = Number(project.folder);
+          return 'Проект ' + (Number.isFinite(number) ? String(number).padStart(2, '0') : '');
+        }
+
+        function getProjectPhotos(projectIndex) {
+          if (galleryCache[projectIndex]) {
+            return galleryCache[projectIndex];
+          }
+
+          const project = PROJECTS[projectIndex];
+          const label = projectLabel(project);
+          const photos = [];
+          const customPhotos = Array.isArray(project.photos) ? project.photos : [];
+
+          if (Array.isArray(project.files) && project.files.length && project.folder) {
+            const planCount = project.files.filter(function (name) {
+              return name.indexOf('plan') === 0;
+            }).length;
+            let planIndex = 0;
+
+            project.files.forEach(function (name) {
+              let photoLabel = 'Титульное фото';
+
+              if (name.indexOf('plan') === 0) {
+                planIndex += 1;
+                photoLabel = planCount > 1 ? 'План ' + planIndex : 'План';
+              } else if (name !== 'cover') {
+                photoLabel = 'Фото ' + name;
+              }
+
+              photos.push({
+                src: 'projects/' + project.folder + '/' + name + '.jpg',
+                alt: photoLabel + ': ' + label + ', ' + project.area + ' м²',
+                label: photoLabel,
+                placeholder: false
+              });
+            });
+          }
+
+          customPhotos.forEach(function (item, photoIndex) {
+            if (typeof item === 'string' && item.trim()) {
+              photos.push({
+                src: item.trim(),
+                alt: label + ', фото ' + (photoIndex + 1),
+                label: 'Фото ' + (photoIndex + 1),
+                placeholder: false
+              });
+              return;
+            }
+
+            if (item && typeof item === 'object' && item.src) {
+              photos.push({
+                src: String(item.src),
+                alt: item.alt || (label + ', фото ' + (photoIndex + 1)),
+                label: item.label || ('Фото ' + (photoIndex + 1)),
+                placeholder: false
+              });
+            }
+          });
+
+          if (!photos.length) {
+            PLACEHOLDER_LABELS.forEach(function (placeholderLabel, variant) {
+              photos.push({
+                src: createPlaceholderImage(project, projectIndex, variant),
+                alt: placeholderLabel + ': ' + label + ', ' + project.area + ' м²',
+                label: placeholderLabel,
+                placeholder: true
+              });
+            });
+          }
+
+          galleryCache[projectIndex] = photos;
+          return photos;
+        }
+
+        function createProjectCard(project, projectIndex) {
+          const photos = getProjectPhotos(projectIndex);
+          const label = projectLabel(project);
+          const coverThumb = project.folder
+            ? 'projects/' + project.folder + '/cover-thumb.webp'
+            : photos[0].src;
+          const article = document.createElement('article');
+          article.className = 'project-card';
+
+          const media = document.createElement('div');
+          media.className = 'project-card__media has-photo';
+          media.setAttribute('aria-hidden', 'true');
+
+          const image = document.createElement('img');
+          image.className = 'project-card__image';
+          image.src = coverThumb;
+          image.alt = '';
+          image.loading = 'eager';
+          image.decoding = 'async';
+
+          let fullCoverUsed = coverThumb === photos[0].src;
+          image.addEventListener('error', function () {
+            if (!fullCoverUsed) {
+              fullCoverUsed = true;
+              image.src = photos[0].src;
+              return;
+            }
+
+            media.classList.remove('has-photo');
+            image.remove();
+          });
+
+          const labelNode = document.createElement('span');
+          labelNode.className = 'project-card__media-label';
+          labelNode.textContent = photos[0].placeholder ? 'демо-изображение' : 'фото проекта';
+
+          const count = document.createElement('span');
+          count.className = 'project-card__count';
+          count.textContent = photos.length + ' фото';
+
+          const expand = document.createElement('span');
+          expand.className = 'project-card__expand';
+          expand.setAttribute('aria-hidden', 'true');
+          expand.appendChild(document.createTextNode('Смотреть'));
+
+          const expandIcon = document.createElement('span');
+          expandIcon.className = 'project-card__expand-icon';
+          expandIcon.textContent = '↗';
+          expand.appendChild(expandIcon);
+
+          media.appendChild(image);
+          media.appendChild(labelNode);
+          media.appendChild(count);
+          media.appendChild(expand);
+
+          const body = document.createElement('div');
+          body.className = 'project-card__body';
+
+          const type = document.createElement('p');
+          type.className = 'project-card__type';
+          type.textContent = label;
+
+          const title = document.createElement('h3');
+          title.className = 'project-card__title';
+          title.textContent = 'Фото проекта — ' + project.area + ' м²';
+
+          body.appendChild(type);
+          body.appendChild(title);
+
+          const openButton = document.createElement('button');
+          openButton.className = 'project-card__open';
+          openButton.type = 'button';
+          openButton.setAttribute('aria-haspopup', 'dialog');
+          openButton.setAttribute('aria-label', 'Открыть галерею: ' + label + ', ' + project.area + ' м². Фотографий: ' + photos.length);
+          openButton.setAttribute('data-project-index', String(projectIndex));
+
+          article.appendChild(media);
+          article.appendChild(body);
+          article.appendChild(openButton);
+
+          return article;
+        }
+
+        function projectsWord(count) {
+          const n = Math.abs(count) % 100;
+          const n1 = n % 10;
+
+          if (n > 10 && n < 20) {
+            return 'проектов';
+          }
+
+          if (n1 === 1) {
+            return 'проект';
+          }
+
+          if (n1 >= 2 && n1 <= 4) {
+            return 'проекта';
+          }
+
+          return 'проектов';
+        }
+
+        function updateProjectsStatus() {
+          const total = PROJECTS.length;
+
+          projectsStatus.textContent = visibleCount >= total
+            ? 'Показаны все проекты — ' + total
+            : 'Показано ' + visibleCount + ' из ' + total + ' ' + projectsWord(total);
+
+          const remaining = total - visibleCount;
+          if (remaining <= 0) {
+            loadMoreBtn.hidden = true;
+            return;
+          }
+
+          const nextPortion = Math.min(LOAD_PORTION, remaining);
+          loadMoreBtn.hidden = false;
+          loadMoreBtn.textContent = 'Показать ещё';
+          loadMoreBtn.setAttribute(
+            'aria-label',
+            'Показать ещё ' + nextPortion + ' ' + projectsWord(nextPortion)
+          );
+        }
+
+        function updateLightbox() {
+          if (!activeProject || !activePhotos.length || !lightboxImage) {
+            return;
+          }
+
+          const photo = activePhotos[activePhotoIndex];
+          lightboxTitle.textContent = projectLabel(activeProject);
+          lightboxImage.src = photo.src;
+          lightboxImage.alt = photo.alt;
+          lightboxCaption.textContent = photo.label || 'Фото';
+          lightboxMeta.textContent = activeProject.area + ' м² · ' + activePhotos.length + ' фото';
+          lightboxCounter.textContent = (activePhotoIndex + 1) + ' / ' + activePhotos.length;
+          lightboxDemo.hidden = !photo.placeholder;
+          lightboxPrev.disabled = activePhotos.length < 2;
+          lightboxNext.disabled = activePhotos.length < 2;
+
+          if (lightboxVideo) {
+            if (activeProject.video) {
+              lightboxVideo.href = activeProject.video;
+              lightboxVideo.hidden = false;
+            } else {
+              lightboxVideo.hidden = true;
+              lightboxVideo.removeAttribute('href');
+            }
+          }
+
+          if (activePhotos.length > 1) {
+            const preload = new Image();
+            preload.src = activePhotos[(activePhotoIndex + 1) % activePhotos.length].src;
+          }
+        }
+
+        function showAdjacentPhoto(direction) {
+          if (activePhotos.length < 2) {
+            return;
+          }
+
+          activePhotoIndex = (activePhotoIndex + direction + activePhotos.length) % activePhotos.length;
+          updateLightbox();
+        }
+
+        function closeProjectGallery() {
+          if (!lightbox) {
+            return;
+          }
+
+          if (typeof lightbox.close === 'function' && lightbox.open) {
+            lightbox.close();
+            return;
+          }
+
+          if (lightbox.removeAttribute) {
+            lightbox.removeAttribute('open');
+          }
+          handleLightboxClosed();
+        }
+
+        function handleLightboxClosed() {
+          document.body.classList.remove('lightbox-open');
+
+          if (galleryOpener && typeof galleryOpener.focus === 'function') {
+            galleryOpener.focus({ preventScroll: true });
+          }
+
+          galleryOpener = null;
+        }
+
+        function openProjectGallery(projectIndex, trigger) {
+          if (!lightbox || !lightboxImage) {
+            return;
+          }
+
+          activeProject = PROJECTS[projectIndex];
+          if (!activeProject) {
+            return;
+          }
+
+          galleryOpener = trigger || document.activeElement;
+          activePhotos = getProjectPhotos(projectIndex);
+          activePhotoIndex = 0;
+          updateLightbox();
+          document.body.classList.add('lightbox-open');
+
+          if (typeof lightbox.showModal === 'function') {
+            if (!lightbox.open) {
+              lightbox.showModal();
+            }
+          } else if (lightbox.setAttribute) {
+            lightbox.setAttribute('open', '');
+          }
+
+          if (lightboxClose) {
+            lightboxClose.focus({ preventScroll: true });
+          }
+        }
+
+        function initLightbox() {
+          if (!lightbox || !lightboxImage || !lightboxClose || !lightboxPrev || !lightboxNext || !lightboxStage) {
+            return;
+          }
+
+          lightboxClose.addEventListener('click', closeProjectGallery);
+          lightboxPrev.addEventListener('click', function () {
+            showAdjacentPhoto(-1);
+          });
+          lightboxNext.addEventListener('click', function () {
+            showAdjacentPhoto(1);
+          });
+
+          lightbox.addEventListener('close', handleLightboxClosed);
+
+          lightbox.addEventListener('click', function (event) {
+            if (event.target === lightbox) {
+              closeProjectGallery();
+            }
+          });
+
+          document.addEventListener('keydown', function (event) {
+            if (!lightbox.open) {
+              return;
+            }
+
+            if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              showAdjacentPhoto(-1);
+            } else if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              showAdjacentPhoto(1);
+            }
+          });
+
+          lightboxStage.addEventListener('pointerdown', function (event) {
+            if (event.target.closest('button')) {
+              return;
+            }
+
+            if (event.pointerType === 'mouse' && event.button !== 0) {
+              return;
+            }
+
+            swipeStart = {
+              x: event.clientX,
+              y: event.clientY,
+              pointerId: event.pointerId
+            };
+
+            try {
+              lightboxStage.setPointerCapture(event.pointerId);
+            } catch (error) {
+              // Без pointer capture свайп всё равно обработается внутри stage.
+            }
+          });
+
+          lightboxStage.addEventListener('pointerup', function (event) {
+            if (!swipeStart || event.pointerId !== swipeStart.pointerId) {
+              return;
+            }
+
+            const deltaX = event.clientX - swipeStart.x;
+            const deltaY = event.clientY - swipeStart.y;
+            swipeStart = null;
+
+            if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+              return;
+            }
+
+            showAdjacentPhoto(deltaX < 0 ? 1 : -1);
+          });
+
+          lightboxStage.addEventListener('pointercancel', function () {
+            swipeStart = null;
+          });
+        }
+
+        const initialFragment = document.createDocumentFragment();
+        const initialCount = Math.min(INITIAL_VISIBLE, PROJECTS.length);
+
+        for (let index = 0; index < initialCount; index += 1) {
+          initialFragment.appendChild(createProjectCard(PROJECTS[index], index));
+        }
+
+        grid.replaceChildren(initialFragment);
+        visibleCount = initialCount;
+        updateProjectsStatus();
+
+        grid.addEventListener('click', function (event) {
+          const trigger = event.target.closest('.project-card__open');
+          if (!trigger) {
+            return;
+          }
+
+          openProjectGallery(Number(trigger.getAttribute('data-project-index')), trigger);
+        });
+
+        loadMoreBtn.addEventListener('click', function () {
+          const remaining = PROJECTS.length - visibleCount;
+          const portion = Math.min(LOAD_PORTION, remaining);
+
+          if (portion <= 0) {
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+
+          for (let offset = 0; offset < portion; offset += 1) {
+            const projectIndex = visibleCount + offset;
+            fragment.appendChild(createProjectCard(PROJECTS[projectIndex], projectIndex));
+          }
+
+          grid.appendChild(fragment);
+          visibleCount += portion;
+          updateProjectsStatus();
+        });
+
+        initLightbox();
+      })();
+
+      // Аналитика включается только после явного согласия посетителя.
+      function initMetrika() {
+        if (!metrikaReady || !metrikaAllowed || metrikaInitialized) {
+          return;
+        }
+
+        metrikaInitialized = true;
+        window.ym = window.ym || function () {
+          (window.ym.a = window.ym.a || []).push(arguments);
+        };
+        window.ym.l = Number(new Date());
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://mc.yandex.ru/metrika/tag.js';
+        document.head.appendChild(script);
+
+        window.ym(Number(YM_ID), 'init', {
+          clickmap: true,
+          trackLinks: true,
+          accurateTrackBounce: true,
+          webvisor: false
+        });
+      }
+
+      function reachGoal(goal) {
+        if (!metrikaReady || !metrikaAllowed || !metrikaInitialized) {
+          return;
+        }
+
+        try {
+          window.ym(Number(YM_ID), 'reachGoal', goal);
+        } catch (error) {
+          // Метрика не должна влиять на отправку формы.
+        }
+      }
+
+      (function initCookieConsent() {
+        const banner = document.getElementById('cookieBanner');
+        if (!banner) {
+          return;
+        }
+
+        if (!metrikaReady) {
+          banner.hidden = true;
+          return;
+        }
+
+        const storedChoice = safeGet(COOKIE_KEY);
+        if (storedChoice === 'all') {
+          metrikaAllowed = true;
+          initMetrika();
+          return;
+        }
+
+        if (storedChoice === 'necessary') {
+          return;
+        }
+
+        banner.hidden = false;
+
+        banner.addEventListener('click', function (event) {
+          const button = event.target.closest('[data-cookie-choice]');
+          if (!button) {
+            return;
+          }
+
+          const choice = button.getAttribute('data-cookie-choice');
+          safeSet(COOKIE_KEY, choice);
+          banner.hidden = true;
+
+          if (choice === 'all') {
+            metrikaAllowed = true;
+            initMetrika();
+          }
+        });
+      })();
+
+      function setStatus(message, state) {
+        if (!formStatus) {
+          return;
+        }
+
+        formStatus.textContent = message;
+        formStatus.className = 'form__status' + (state ? ' is-' + state : '');
+      }
+
+      function setSubmitting(state) {
+        isSubmitting = state;
+        if (!submitBtn) {
+          return;
+        }
+
+        submitBtn.disabled = state;
+        submitBtn.textContent = state ? 'Отправляем…' : 'Отправить';
+        if (form) {
+          form.setAttribute('aria-busy', state ? 'true' : 'false');
+        }
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const timeout = window.setTimeout(function () {
+          controller.abort();
+        }, timeoutMs);
+
+        try {
+          return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      }
+
+      async function sendToSheets(payload) {
+        if (!sheetsReady) {
+          return false;
+        }
+
+        const body = new URLSearchParams();
+        Object.keys(payload).forEach(function (key) {
+          body.set(key, payload[key] == null ? '' : String(payload[key]));
+        });
+
+        // Ответ Google Apps Script в режиме no-cors недоступен для чтения.
+        // Уведомление в Telegram отправляет уже серверный Apps Script.
+        await fetchWithTimeout(SHEETS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+          },
+          body: body.toString()
+        }, 15000);
+
+        return true;
+      }
+
+      if (phoneInput) {
+        phoneInput.addEventListener('input', function () {
+          phoneInput.setCustomValidity('');
+        });
+
+        phoneInput.addEventListener('blur', function () {
+          if (!phoneInput.value.trim()) {
+            phoneInput.setCustomValidity('');
+            return;
+          }
+
+          phoneInput.setCustomValidity(isValidPhone(phoneInput.value) ? '' : 'Введите номер в формате +375 (29) XXX-XX-XX');
+        });
+      }
+
+      if (nameInput) {
+        nameInput.addEventListener('input', function () {
+          nameInput.setCustomValidity('');
+        });
+      }
+
+      if (promoInput) {
+        promoInput.addEventListener('input', function () {
+          if (promoInput.value.length > 20) {
+            promoInput.value = promoInput.value.slice(0, 20);
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('input', function () {
+          if (!isSubmitting && formStatus && formStatus.textContent) {
+            setStatus('', '');
+          }
+        });
+
+        form.addEventListener('change', function () {
+          if (!isSubmitting && formStatus && formStatus.textContent) {
+            setStatus('', '');
+          }
+        });
+
+        form.addEventListener('submit', async function (event) {
+          event.preventDefault();
+
+          if (isSubmitting) {
+            return;
+          }
+
+          const honeypot = form.elements.website ? form.elements.website.value : '';
+          if (honeypot) {
+            // Бот заполнил скрытое поле — не отправляем данные.
+            return;
+          }
+
+          const name = nameInput ? nameInput.value.trim() : '';
+          const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+          const phone = normalizePhone(rawPhone);
+          const message = document.getElementById('message').value.trim();
+          const promo = normalizePromo(promoInput ? promoInput.value : '');
+          const consent = form.elements.consent ? form.elements.consent.checked : false;
+
+          if (nameInput) {
+            nameInput.value = name;
+            nameInput.setCustomValidity(name.length >= 2 ? '' : 'Укажите имя — минимум 2 символа');
+          }
+
+          if (phoneInput) {
+            phoneInput.value = phone;
+            phoneInput.setCustomValidity(isValidPhone(phone) ? '' : 'Введите номер в формате +375 (29) XXX-XX-XX');
+          }
+
+          if (promoInput) {
+            promoInput.value = promo;
+          }
+
+          if (!form.reportValidity()) {
+            setStatus('Проверьте, пожалуйста, имя, телефон и согласие на обработку данных.', 'error');
+            return;
+          }
+
+          if (!consent) {
+            setStatus('Для отправки заявки нужно согласие на обработку персональных данных.', 'error');
+            return;
+          }
+
+          if (!sheetsReady) {
+            setStatus('Отправка временно недоступна. Позвоните нам: +375 (29) 604-42-22.', 'error');
+            return;
+          }
+
+          savePromoAttribution(promo);
+          attribution.promo = promo;
+
+          const payload = {
+            request_id: (window.crypto && typeof window.crypto.randomUUID === 'function')
+              ? window.crypto.randomUUID()
+              : 'dp-' + Date.now() + '-' + Math.random().toString(16).slice(2),
+            name: name,
+            phone: phone,
+            message: message,
+            promo: promo,
+            consent: 'yes',
+            consent_at: new Date().toISOString(),
+            page: window.location.href,
+            landing_page: attribution.landing || window.location.href,
+            referrer: document.referrer || attribution.referrer || ''
+          };
+
+          UTM_KEYS.forEach(function (key) {
+            payload[key] = attribution.utm[key] || '';
+          });
+
+          setSubmitting(true);
+          setStatus('Отправляем заявку…', 'loading');
+
+          try {
+            await sendToSheets(payload);
+            reachGoal('lead_submit'); // Цель в Яндекс.Метрике: lead_submit.
+            form.reset();
+
+            if (promoInput && (promo || attribution.promo)) {
+              promoInput.value = promo || attribution.promo;
+            }
+
+            setStatus('Спасибо! Заявка отправлена. Свяжемся с вами в рабочее время — пн–пт, 8:00–18:00.', 'success');
+          } catch (error) {
+            setStatus('Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +375 (29) 604-42-22.', 'error');
+          } finally {
+            setSubmitting(false);
+          }
+        });
+      }
+    })();
   </script>
-  <noscript>
-    <div><img src="https://mc.yandex.ru/watch/00000000" style="position:absolute;left:-9999px" alt=""></div>
-  </noscript>
-
-  <!-- ========== ВСЕ СКРИПТЫ ========== -->
-  <script>
-    // ===== КОНСТАНТЫ =====
-    const TG_TOKEN = '9109588636:AAENlI_ud_7DKu0nHzMQlo4fxAOcvrTx1UY';
-    const TG_CHAT = '615137898';
-    const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxc2l1I0BLuwM-HpxymAmVEkfQG8zqGeILA2DxK7Flqss9CX5tvR3fRdwrD8S01WMIW/exec';
-    const YM_ID = 00000000;
-
-    // ===== UTM =====
-    function getUTM() {
-      const p = new URLSearchParams(location.search);
-      const utm = {};
-      ['source', 'medium', 'campaign', 'content', 'term'].forEach(k => {
-        const v = p.get('utm_' + k);
-        if (v) utm['utm_' + k] = v;
-      });
-      if (Object.keys(utm).length && !sessionStorage.getItem('utm'))
-        sessionStorage.setItem('utm', JSON.stringify(utm));
-      return Object.keys(utm).length ? utm : JSON.parse(sessionStorage.getItem('utm') || '{}');
-    }
-
-    // ===== TELEGRAM =====
-    async function sendToTelegram(d) {
-      const text =
-        `🏠 <b>Новая заявка с сайта</b>\n\n` +
-        `👤 <b>Имя:</b> ${d.name}\n` +
-        `📞 <b>Телефон:</b> ${d.phone}\n` +
-        `💬 <b>Сообщение:</b> ${d.message || '—'}\n` +
-        `🎟 <b>Промокод:</b> ${d.promo || '—'}\n\n` +
-        `📊 <b>Источник:</b> ${d.utm_source || 'прямой заход'}\n` +
-        `🎯 <b>Кампания:</b> ${d.utm_campaign || '—'}\n` +
-        `🔗 <b>Страница:</b> ${d.page}\n` +
-        `⏰ ${new Date(d.date).toLocaleString('ru-RU')}`;
-      await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML' })
-      });
-    }
-
-    // ===== SHEETS =====
-    async function sendToSheets(d) {
-      await fetch(SHEETS_URL, {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(d)
-      });
-    }
-
-    // ===== LOCAL =====
-    function saveLocal(d) {
-      const leads = JSON.parse(localStorage.getItem('leads') || '[]');
-      leads.push(d);
-      localStorage.setItem('leads', JSON.stringify(leads));
-    }
-
-    // ===== PHONE MASK =====
-    const phoneInput = document.getElementById('phoneInput');
-    function formatPhone(value) {
-      let digits = value.replace(/\D/g, '');
-      if (digits.startsWith('375')) digits = digits.slice(3);
-      if (digits.startsWith('80')) digits = digits.slice(2);
-      digits = digits.slice(0, 9);
-      let result = '+375';
-      if (digits.length > 0) result += ' (' + digits.slice(0, 2);
-      if (digits.length >= 2) result += ')';
-      if (digits.length > 2) result += ' ' + digits.slice(2, 5);
-      if (digits.length > 5) result += '-' + digits.slice(5, 7);
-      if (digits.length > 7) result += '-' + digits.slice(7, 9);
-      return result;
-    }
-    function isValidPhone(value) {
-      const digits = value.replace(/\D/g, '');
-      return /^375(25|29|33|44)\d{7}$/.test(digits);
-    }
-    phoneInput.addEventListener('input', (e) => {
-      e.target.value = formatPhone(e.target.value);
-      e.target.classList.remove('invalid');
-    });
-    phoneInput.addEventListener('focus', (e) => {
-      if (!e.target.value) e.target.value = '+375 (';
-    });
-    phoneInput.addEventListener('blur', (e) => {
-      if (e.target.value === '+375 (') e.target.value = '';
-      if (e.target.value && !isValidPhone(e.target.value)) {
-        e.target.classList.add('invalid');
-      }
-    });
-
-    // ===== FORM =====
-    document.getElementById('leadForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.target;
-      const fd = new FormData(form);
-      if (fd.get('website')) return;
-      if (!fd.get('consent')) {
-        const s = document.getElementById('formStatus');
-        s.textContent = '⚠️ Необходимо согласие на обработку персональных данных';
-        s.style.color = '#ffb3b3';
-        return;
-      }
-      if (!isValidPhone(fd.get('phone'))) {
-        phoneInput.classList.add('invalid');
-        const s = document.getElementById('formStatus');
-        s.textContent = '⚠️ Введите корректный номер: +375 (XX) XXX-XX-XX';
-        s.style.color = '#ffb3b3';
-        phoneInput.focus();
-        return;
-      }
-      const utm = getUTM();
-      const lead = {
-        name: fd.get('name').trim(),
-        phone: fd.get('phone').trim(),
-        message: fd.get('message').trim(),
-        promo: (fd.get('promo') || '').trim().toUpperCase(),
-        consent: 'да, ' + new Date().toISOString(),
-        ...utm,
-        page: location.href,
-        referrer: document.referrer || 'прямой',
-        date: new Date().toISOString()
-      };
-      const status = document.getElementById('formStatus');
-      status.textContent = 'Отправляем…';
-      status.style.color = '#fff';
-      saveLocal(lead);
-      try {
-        await Promise.all([sendToTelegram(lead), sendToSheets(lead)]);
-        if (window.ym) ym(YM_ID, 'reachGoal', 'lead');
-        status.textContent = '✅ Заявка отправлена! Свяжемся с вами в течение дня.';
-        status.style.color = '#a8e6a1';
-        form.reset();
-      } catch (err) {
-        status.textContent = '⚠️ Не удалось отправить. Позвоните: +375 (29) 604-42-22';
-        status.style.color = '#ffb3b3';
-      }
-    });
-
-    // ===== ЛАЙТБОКС =====
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCounter = document.getElementById('lightboxCounter');
-    let lightboxImages = [];
-    let lightboxIndex = 0;
-
-    function openLightbox(images, index) {
-      lightboxImages = images;
-      lightboxIndex = index;
-      lightboxImg.src = images[index];
-      updateLightboxCounter();
-      lightbox.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-    function showLightboxImage(index) {
-      lightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
-      lightboxImg.src = lightboxImages[lightboxIndex];
-      updateLightboxCounter();
-    }
-    function updateLightboxCounter() {
-      lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
-    }
-
-    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
-    lightbox.querySelector('.prev').addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
-    lightbox.querySelector('.next').addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
-      if (e.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
-    });
-    let lbStartX = 0;
-    lightbox.addEventListener('touchstart', (e) => { lbStartX = e.touches[0].clientX; }, { passive: true });
-    lightbox.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - lbStartX;
-      if (Math.abs(dx) > 50) showLightboxImage(lightboxIndex + (dx < 0 ? 1 : -1));
-    });
-
-    // ===== КАРУСЕЛИ В КАРТОЧКАХ =====
-    document.querySelectorAll('.catalog-img-wrap').forEach(wrap => {
-      const slider = wrap.querySelector('.catalog-slider');
-      const imgs = slider.querySelectorAll('.catalog-img');
-      const dotsContainer = wrap.querySelector('.slider-dots');
-      const galleryJson = wrap.dataset.gallery;
-      const galleryImages = galleryJson ? JSON.parse(galleryJson) : Array.from(imgs).map(img => img.src);
-      let current = 0;
-
-      imgs.forEach((_, i) => {
-        const dot = document.createElement('span');
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', (e) => { e.stopPropagation(); show(i); });
-        dotsContainer.appendChild(dot);
-      });
-
-      function show(index) {
-        current = (index + imgs.length) % imgs.length;
-        imgs.forEach((img, i) => img.classList.toggle('active', i === current));
-        dotsContainer.querySelectorAll('span').forEach((d, i) => d.classList.toggle('active', i === current));
-      }
-
-      wrap.querySelector('.prev').addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
-      wrap.querySelector('.next').addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
-
-      let startX = 0;
-      wrap.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-      wrap.addEventListener('touchend', (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
-      });
-
-      slider.addEventListener('click', () => {
-        openLightbox(galleryImages, current);
-      });
-      slider.style.cursor = 'zoom-in';
-    });
-  </script>
-
 </body>
-
 </html>
