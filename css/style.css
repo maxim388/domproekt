@@ -2256,6 +2256,39 @@
       line-height: 1.5;
     }
 
+    .form__download {
+      display: flex;
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 4px;
+      padding: 12px 14px;
+      border: 1px solid rgba(203, 178, 147, .35);
+      border-radius: var(--radius);
+      color: rgba(255, 255, 255, .55);
+      background: rgba(139, 111, 78, .14);
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+
+    .form__download-link {
+      color: #f0d9ba;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .form__download-link:hover {
+      color: var(--white);
+    }
+
+    .form__download-note {
+      color: rgba(255, 255, 255, .42);
+      font-size: .7rem;
+    }
+
     .form__messengers {
       display: flex;
       grid-column: 1 / -1;

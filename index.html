@@ -13,7 +13,7 @@
   <title>ФОРМА ДОМА — архитектурная студия в Минске | Проектирование коттеджей и дизайн интерьера</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f1f1f'/%3E%3Cpath d='M12 33 32 16l20 17v18H12Z' fill='%238b6f4e'/%3E%3Cpath d='M28 51V38h8v13' fill='%231f1f1f'/%3E%3C/svg%3E">
   
-  <link rel="stylesheet" href="css/style.css?v=20261128-3">
+  <link rel="stylesheet" href="css/style.css?v=20261128-4">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -277,6 +277,12 @@
               </div>
 
               <div class="form__status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+              <div class="form__download" id="formDownload" hidden>
+                <span>Подборка готова:</span>
+                <a class="form__download-link" id="formDownloadLink" href="#" target="_blank" rel="noopener noreferrer">Скачать PDF <span aria-hidden="true">↗</span></a>
+                <span class="form__download-note">Откроется в новом окне — при необходимости сохраните файл.</span>
+              </div>
             </div>
           </form>
         </div>
@@ -405,7 +411,7 @@
 
       // Интеграции. Уведомления Telegram отправляет Apps Script:
       // токен бота не должен попадать в публичный код сайта.
-      const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzUsRmR6Ii4oHl7iK5twSl9RC46GODakbdn8QGaTIkzvKf6vXwVpCHSOzP3cgIUKdsr/exec';
+      const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxc2l1I0BLuwM-HpxymAmVEkfQG8zqGeILA2DxK7Flqss9CX5tvR3fRdwrD8S01WMIW/exec';
       const YM_ID = 0; // ⚠️ ЗАМЕНИТЬ: номер счётчика Яндекс.Метрики; 0 — аналитика отключена
 
       const ATTR_KEY = 'dp_attribution_v1';
@@ -1108,12 +1114,20 @@
         initLightbox();
       })();
 
-      // PDF-заглушки: кнопка переносит пользователя в форму и подставляет тему.
+      // PDF-подборки: тема подставляется в форму, файл скачивается после отправки.
       (function initPdfRequests() {
         const buttons = Array.prototype.slice.call(document.querySelectorAll('[data-pdf-title]'));
         const message = document.getElementById('message');
         const formRequest = document.getElementById('formRequest');
         const contacts = document.getElementById('contacts');
+        const downloadWrap = document.getElementById('formDownload');
+        const downloadLink = document.getElementById('formDownloadLink');
+        const PDF_FILES = {
+          'Подборка одноэтажных домов до 150 м²': 'pdf/odnoetazhnye-doma-do-150.pdf',
+          'Проекты бань': 'pdf/proekty-banj.pdf',
+          'Дома с гаражом': 'pdf/doma-s-garazhom.pdf',
+          'Проекты с планировками': 'pdf/proekty-s-planirovkami.pdf'
+        };
 
         if (!buttons.length) {
           return;
@@ -1125,6 +1139,19 @@
 
             if (!title) {
               return;
+            }
+
+            if (form) {
+              form.dataset.pdfFile = PDF_FILES[title] || '';
+              form.dataset.pdfTitle = title;
+            }
+
+            if (downloadWrap) {
+              downloadWrap.hidden = true;
+            }
+
+            if (downloadLink) {
+              downloadLink.removeAttribute('href');
             }
 
             if (message) {
@@ -1408,6 +1435,11 @@
           try {
             await sendToSheets(payload);
             reachGoal('lead_submit'); // Цель в Яндекс.Метрике: lead_submit.
+
+            const pdfFile = form.dataset.pdfFile || '';
+            const downloadWrap = document.getElementById('formDownload');
+            const downloadLink = document.getElementById('formDownloadLink');
+
             form.reset();
 
             const requestNote = document.getElementById('formRequest');
@@ -1416,11 +1448,34 @@
               requestNote.textContent = '';
             }
 
+            if (pdfFile) {
+              if (downloadLink) {
+                downloadLink.href = pdfFile;
+                downloadLink.removeAttribute('download');
+              }
+
+              if (downloadWrap) {
+                downloadWrap.hidden = false;
+              }
+
+              delete form.dataset.pdfFile;
+              delete form.dataset.pdfTitle;
+
+              setStatus('Спасибо! Заявка отправлена. Подборка доступна по ссылке ниже — она откроется в новом окне.', 'success');
+            } else {
+              if (downloadWrap) {
+                downloadWrap.hidden = true;
+              }
+              if (downloadLink) {
+                downloadLink.removeAttribute('href');
+              }
+
+              setStatus('Спасибо! Заявка отправлена. Свяжемся с вами в рабочее время — пн–пт, 8:00–18:00.', 'success');
+            }
+
             if (promoInput && (promo || attribution.promo)) {
               promoInput.value = promo || attribution.promo;
             }
-
-            setStatus('Спасибо! Заявка отправлена. Свяжемся с вами в рабочее время — пн–пт, 8:00–18:00.', 'success');
           } catch (error) {
             setStatus('Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +375 (29) 604-42-22.', 'error');
           } finally {
