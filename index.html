@@ -137,7 +137,7 @@
             <p class="eyebrow">PDF-подборки</p>
             <h2 id="pdfs-title">Подборки проектов</h2>
           </div>
-          <p class="section-head__text">Оставьте заявку — отправим выбранную подборку в Viber или Telegram. Это бесплатно.</p>
+          <p class="section-head__text">Выберите тему — PDF откроется в новом окне. Бесплатно, без заявки.</p>
         </div>
 
         <div class="pdf-grid">
@@ -145,32 +145,32 @@
             <span class="pdf-card__meta">PDF · подборка</span>
             <h3>Подборка одноэтажных домов до 150 м²</h3>
             <p>Компактные проекты с продуманными планировками и понятной стоимостью реализации.</p>
-            <button class="pdf-card__button" type="button" data-pdf-title="Подборка одноэтажных домов до 150 м²">Получить подборку <span aria-hidden="true">↗</span></button>
+            <a class="pdf-card__button" href="pdf/odnoetazhnye-doma-do-150.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="pdf-card">
             <span class="pdf-card__meta">PDF · подборка</span>
             <h3>Проекты бань</h3>
             <p>Банные проекты с комнатой отдыха, террасой и продуманными сценариями использования.</p>
-            <button class="pdf-card__button" type="button" data-pdf-title="Проекты бань">Получить подборку <span aria-hidden="true">↗</span></button>
+            <a class="pdf-card__button" href="pdf/proekty-banj.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="pdf-card">
             <span class="pdf-card__meta">PDF · подборка</span>
             <h3>Дома с гаражом</h3>
             <p>Проекты домов со встроенным или отдельным гаражом для семейного автомобиля.</p>
-            <button class="pdf-card__button" type="button" data-pdf-title="Дома с гаражом">Получить подборку <span aria-hidden="true">↗</span></button>
+            <a class="pdf-card__button" href="pdf/doma-s-garazhom.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="pdf-card">
             <span class="pdf-card__meta">PDF · подборка</span>
             <h3>Проекты с планировками</h3>
             <p>Подробные планировки с расстановкой мебели: удобно сравнить и выбрать основу для своего дома.</p>
-            <button class="pdf-card__button" type="button" data-pdf-title="Проекты с планировками">Получить подборку <span aria-hidden="true">↗</span></button>
+            <a class="pdf-card__button" href="pdf/proekty-s-planirovkami.pdf" target="_blank" rel="noopener noreferrer">Открыть PDF <span aria-hidden="true">↗</span></a>
           </article>
         </div>
 
-        <p class="pdfs__note">Оставьте заявку на подборку — отправим PDF в Viber или Telegram.</p>
+        <p class="pdfs__note">Подборки бесплатные. Файл откроется в новой вкладке — сохраните его при необходимости.</p>
       </div>
     </section>
 
@@ -231,7 +231,6 @@
         <div class="cta__form-wrap">
           <p class="form__title">Оставьте заявку</p>
           <p class="form__subtitle">Перезвоним в рабочее время: пн–пт, 8:00–18:00.</p>
-          <p class="form__request" id="formRequest" role="status" aria-live="polite" hidden></p>
 
           <form class="form" id="leadForm" action="#contacts" method="post">
             <div class="form__grid">
@@ -277,12 +276,6 @@
               </div>
 
               <div class="form__status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
-
-              <div class="form__download" id="formDownload" hidden>
-                <span>Подборка готова:</span>
-                <a class="form__download-link" id="formDownloadLink" href="#" target="_blank" rel="noopener noreferrer">Скачать PDF <span aria-hidden="true">↗</span></a>
-                <span class="form__download-note">Откроется в новом окне — при необходимости сохраните файл.</span>
-              </div>
             </div>
           </form>
         </div>
@@ -1114,71 +1107,6 @@
         initLightbox();
       })();
 
-      // PDF-подборки: тема подставляется в форму, файл скачивается после отправки.
-      (function initPdfRequests() {
-        const buttons = Array.prototype.slice.call(document.querySelectorAll('[data-pdf-title]'));
-        const message = document.getElementById('message');
-        const formRequest = document.getElementById('formRequest');
-        const contacts = document.getElementById('contacts');
-        const downloadWrap = document.getElementById('formDownload');
-        const downloadLink = document.getElementById('formDownloadLink');
-        const PDF_FILES = {
-          'Подборка одноэтажных домов до 150 м²': 'pdf/odnoetazhnye-doma-do-150.pdf',
-          'Проекты бань': 'pdf/proekty-banj.pdf',
-          'Дома с гаражом': 'pdf/doma-s-garazhom.pdf',
-          'Проекты с планировками': 'pdf/proekty-s-planirovkami.pdf'
-        };
-
-        if (!buttons.length) {
-          return;
-        }
-
-        buttons.forEach(function (button) {
-          button.addEventListener('click', function () {
-            const title = button.getAttribute('data-pdf-title');
-
-            if (!title) {
-              return;
-            }
-
-            if (form) {
-              form.dataset.pdfFile = PDF_FILES[title] || '';
-              form.dataset.pdfTitle = title;
-            }
-
-            if (downloadWrap) {
-              downloadWrap.hidden = true;
-            }
-
-            if (downloadLink) {
-              downloadLink.removeAttribute('href');
-            }
-
-            if (message) {
-              message.value = 'Прошу отправить подборку: «' + title + '».';
-            }
-
-            if (formRequest) {
-              formRequest.textContent = 'Заявка на подборку: «' + title + '»';
-              formRequest.hidden = false;
-            }
-
-            if (contacts) {
-              contacts.scrollIntoView({
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-                block: 'start'
-              });
-            }
-
-            window.setTimeout(function () {
-              if (nameInput) {
-                nameInput.focus({ preventScroll: true });
-              }
-            }, 350);
-          });
-        });
-      })();
-
       // Аналитика включается только после явного согласия посетителя.
       function initMetrika() {
         if (!metrikaReady || !metrikaAllowed || metrikaInitialized) {
@@ -1435,47 +1363,13 @@
           try {
             await sendToSheets(payload);
             reachGoal('lead_submit'); // Цель в Яндекс.Метрике: lead_submit.
-
-            const pdfFile = form.dataset.pdfFile || '';
-            const downloadWrap = document.getElementById('formDownload');
-            const downloadLink = document.getElementById('formDownloadLink');
-
             form.reset();
-
-            const requestNote = document.getElementById('formRequest');
-            if (requestNote) {
-              requestNote.hidden = true;
-              requestNote.textContent = '';
-            }
-
-            if (pdfFile) {
-              if (downloadLink) {
-                downloadLink.href = pdfFile;
-                downloadLink.removeAttribute('download');
-              }
-
-              if (downloadWrap) {
-                downloadWrap.hidden = false;
-              }
-
-              delete form.dataset.pdfFile;
-              delete form.dataset.pdfTitle;
-
-              setStatus('Спасибо! Заявка отправлена. Подборка доступна по ссылке ниже — она откроется в новом окне.', 'success');
-            } else {
-              if (downloadWrap) {
-                downloadWrap.hidden = true;
-              }
-              if (downloadLink) {
-                downloadLink.removeAttribute('href');
-              }
-
-              setStatus('Спасибо! Заявка отправлена. Свяжемся с вами в рабочее время — пн–пт, 8:00–18:00.', 'success');
-            }
 
             if (promoInput && (promo || attribution.promo)) {
               promoInput.value = promo || attribution.promo;
             }
+
+            setStatus('Спасибо! Заявка отправлена. Свяжемся с вами в рабочее время — пн–пт, 8:00–18:00.', 'success');
           } catch (error) {
             setStatus('Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +375 (29) 604-42-22.', 'error');
           } finally {
