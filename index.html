@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ДОМПРОЕКТ — архитектурная студия в Минске. Проектирование коттеджей, дизайн интерьера, ландшафт и авторский надзор в Минске и Минской области.">
+  <meta name="description" content="ФОРМА ДОМА — архитектурная студия в Минске. Проектирование коттеджей, дизайн интерьера, ландшафт и авторский надзор в Минске и Минской области.">
   <meta name="theme-color" content="#1f1f1f">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ДОМПРОЕКТ — архитектурная студия в Минске">
+  <meta property="og:title" content="ФОРМА ДОМА — архитектурная студия в Минске">
+  <meta property="og:site_name" content="ФОРМА ДОМА">
   <meta property="og:description" content="Проектируем коттеджи, в которых хочется жить. Проектирование домов и дизайн интерьера в Минске и Минской области.">
   <meta property="og:locale" content="ru_BY">
-  <title>ДОМПРОЕКТ — архитектурная студия в Минске | Проектирование коттеджей и дизайн интерьера</title>
+  <title>ФОРМА ДОМА — архитектурная студия в Минске | Проектирование коттеджей и дизайн интерьера</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f1f1f'/%3E%3Cpath d='M12 33 32 16l20 17v18H12Z' fill='%238b6f4e'/%3E%3Cpath d='M28 51V38h8v13' fill='%231f1f1f'/%3E%3C/svg%3E">
   
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261128-3">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <header class="header" id="top">
     <div class="container header__inner">
-      <a class="logo" href="#top" aria-label="ДОМПРОЕКТ — на главную">
-        <span class="logo__name">ДОМ<span>ПРОЕКТ</span></span>
+      <a class="logo" href="#top" aria-label="ФОРМА ДОМА — на главную">
+        <span class="logo__name">ФОРМА <span>ДОМА</span></span>
         <span class="logo__desc">архитектурная студия · Минск</span>
       </a>
 
@@ -64,7 +65,7 @@
         <div class="hero__visual" aria-hidden="true">
           <div class="hero__arch">
             <div class="hero__arch-head">
-              <span>Домпроект</span>
+              <span>Форма дома</span>
               <span>01 / 26</span>
             </div>
             <div class="hero__house">
@@ -343,7 +344,7 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>© <span id="year">2026</span> ДОМПРОЕКТ. Все права защищены.</span>
+      <span>© <span id="year">2026</span> ФОРМА ДОМА. Все права защищены.</span>
       <div class="footer__links">
         <a href="privacy.html">Политика обработки персональных данных</a>
         <a href="#top">Наверх ↑</a>
@@ -358,10 +359,6 @@
         <h2 class="lightbox__title" id="lightboxTitle">Проект</h2>
       </div>
       <div class="lightbox__actions">
-        <button class="lightbox__zoom" id="lightboxZoom" type="button" aria-pressed="false" aria-label="Увеличить изображение">
-          <span class="lightbox__zoom-icon" id="lightboxZoomIcon" aria-hidden="true">+</span>
-          <span class="lightbox__zoom-text" id="lightboxZoomText">Увеличить</span>
-        </button>
         <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Закрыть галерею">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -628,8 +625,7 @@
         let activePhotoIndex = 0;
         let galleryOpener = null;
         let swipeStart = null;
-        let isZoomed = false;
-        let suppressImageClick = false;
+        const activePointers = new Set();
 
         const lightbox = document.getElementById('projectLightbox');
         const lightboxImage = document.getElementById('lightboxImage');
@@ -642,43 +638,6 @@
         const lightboxPrev = document.getElementById('lightboxPrev');
         const lightboxNext = document.getElementById('lightboxNext');
         const lightboxStage = document.getElementById('lightboxStage');
-        const lightboxViewport = document.querySelector('.lightbox__viewport');
-        const lightboxZoom = document.getElementById('lightboxZoom');
-        const lightboxZoomIcon = document.getElementById('lightboxZoomIcon');
-        const lightboxZoomText = document.getElementById('lightboxZoomText');
-
-        function setZoom(zoomed) {
-          isZoomed = Boolean(zoomed);
-
-          if (lightbox) {
-            lightbox.classList.toggle('is-zoomed', isZoomed);
-          }
-
-          if (lightboxZoom) {
-            lightboxZoom.setAttribute('aria-pressed', isZoomed ? 'true' : 'false');
-            lightboxZoom.setAttribute('aria-label', isZoomed ? 'Уменьшить изображение' : 'Увеличить изображение');
-          }
-
-          if (lightboxZoomIcon) {
-            lightboxZoomIcon.textContent = isZoomed ? '−' : '+';
-          }
-
-          if (lightboxZoomText) {
-            lightboxZoomText.textContent = isZoomed ? 'Уменьшить' : 'Увеличить';
-          }
-
-          if (lightboxViewport) {
-            if (isZoomed) {
-              window.requestAnimationFrame(function () {
-                lightboxViewport.scrollLeft = Math.max(0, Math.round((lightboxViewport.scrollWidth - lightboxViewport.clientWidth) / 2));
-                lightboxViewport.scrollTop = 0;
-              });
-            } else {
-              lightboxViewport.scrollLeft = 0;
-              lightboxViewport.scrollTop = 0;
-            }
-          }
-        }
 
         function projectLabel(project) {
           return 'Проект ' + String(project.number).padStart(2, '0');
@@ -717,7 +676,7 @@
 
         function createProjectCard(project, projectIndex) {
           const photos = getProjectPhotos(projectIndex);
-          const coverThumb = 'projects/' + project.number + '/web/cover-thumb.webp';
+          const coverThumb = 'projects/' + project.number + '/web/cover-card.webp';
           const article = document.createElement('article');
           article.className = 'project-card';
 
@@ -960,7 +919,6 @@
           lightboxCounter.textContent = (activePhotoIndex + 1) + ' / ' + activePhotos.length;
           lightboxPrev.disabled = activePhotos.length < 2;
           lightboxNext.disabled = activePhotos.length < 2;
-          setZoom(false);
 
           if (lightboxVideo) {
             if (activeProject.video) {
@@ -1006,8 +964,7 @@
         function handleLightboxClosed() {
           document.body.classList.remove('lightbox-open');
           swipeStart = null;
-          suppressImageClick = false;
-          setZoom(false);
+          activePointers.clear();
 
           if (galleryOpener && typeof galleryOpener.focus === 'function') {
             galleryOpener.focus({ preventScroll: true });
@@ -1058,23 +1015,6 @@
             showAdjacentPhoto(1);
           });
 
-          if (lightboxZoom) {
-            lightboxZoom.addEventListener('click', function () {
-              setZoom(!isZoomed);
-            });
-          }
-
-          lightboxImage.addEventListener('click', function (event) {
-            event.stopPropagation();
-
-            if (suppressImageClick) {
-              suppressImageClick = false;
-              return;
-            }
-
-            setZoom(!isZoomed);
-          });
-
           lightbox.addEventListener('close', handleLightboxClosed);
 
           lightbox.addEventListener('click', function (event) {
@@ -1094,21 +1034,22 @@
             } else if (event.key === 'ArrowRight') {
               event.preventDefault();
               showAdjacentPhoto(1);
-            } else if (event.key === '+' || event.key === '=') {
-              event.preventDefault();
-              setZoom(true);
-            } else if (event.key === '-') {
-              event.preventDefault();
-              setZoom(false);
             }
           });
 
           lightboxStage.addEventListener('pointerdown', function (event) {
+            activePointers.add(event.pointerId);
+
             if (event.target.closest('button')) {
               return;
             }
 
             if (event.pointerType === 'mouse' && event.button !== 0) {
+              return;
+            }
+
+            if (activePointers.size > 1) {
+              swipeStart = null;
               return;
             }
 
@@ -1118,14 +1059,18 @@
               pointerId: event.pointerId
             };
 
-            try {
-              lightboxStage.setPointerCapture(event.pointerId);
-            } catch (error) {
-              // Без pointer capture свайп всё равно обработается внутри stage.
+            if (event.pointerType === 'mouse') {
+              try {
+                lightboxStage.setPointerCapture(event.pointerId);
+              } catch (error) {
+                // Без pointer capture свайп всё равно обработается внутри stage.
+              }
             }
           });
 
           lightboxStage.addEventListener('pointerup', function (event) {
+            activePointers.delete(event.pointerId);
+
             if (!swipeStart || event.pointerId !== swipeStart.pointerId) {
               return;
             }
@@ -1134,17 +1079,6 @@
             const deltaY = event.clientY - swipeStart.y;
             swipeStart = null;
 
-            if (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) {
-              suppressImageClick = true;
-              window.setTimeout(function () {
-                suppressImageClick = false;
-              }, 0);
-            }
-
-            if (isZoomed) {
-              return;
-            }
-
             if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) {
               return;
             }
@@ -1152,29 +1086,9 @@
             showAdjacentPhoto(deltaX < 0 ? 1 : -1);
           });
 
-          lightboxStage.addEventListener('pointercancel', function () {
+          lightboxStage.addEventListener('pointercancel', function (event) {
+            activePointers.delete(event.pointerId);
             swipeStart = null;
-          });
-
-          lightboxStage.addEventListener('click', function (event) {
-            if (event.target.closest('button')) {
-              return;
-            }
-
-            if (suppressImageClick) {
-              suppressImageClick = false;
-              return;
-            }
-
-            const rect = lightboxImage.getBoundingClientRect();
-            const insideImage = event.clientX >= rect.left
-              && event.clientX <= rect.right
-              && event.clientY >= rect.top
-              && event.clientY <= rect.bottom;
-
-            if (insideImage) {
-              setZoom(!isZoomed);
-            }
           });
         }
 
