@@ -440,7 +440,7 @@
       // Интеграции. Уведомления Telegram отправляет Apps Script:
       // токен бота не должен попадать в публичный код сайта.
       const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx4RWSzQKGkV9i_ikQktX2aCOwpFtfs2SCROG4w9mzrV6qltzm9B_HRumOWEVxc2QXk/exec';
-      const YM_ID = 0; // ⚠️ ЗАМЕНИТЬ: номер счётчика Яндекс.Метрики; 0 — аналитика отключена
+      const YM_ID = 116850043; // Счётчик Яндекс.Метрики «ФОРМА ДОМА — сайт»
 
       const ATTR_KEY = 'dp_attribution_v1';
       const COOKIE_KEY = 'dp_analytics_consent_v1';
@@ -1133,6 +1133,7 @@
           }
 
           openProjectGallery(Number(trigger.getAttribute('data-project-index')), trigger);
+          reachGoal('project_open');
         });
 
         filteredEntries = getFilteredEntries();
@@ -1178,6 +1179,33 @@
           // Метрика не должна влиять на отправку формы.
         }
       }
+
+      // Дополнительные цели Метрики. Идентификаторы должны совпадать с целями
+      // в настройках счётчика: phone_click, messenger_click, pdf_open, email_click.
+      document.addEventListener('click', function (event) {
+        const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+        if (!link) {
+          return;
+        }
+
+        const href = link.getAttribute('href') || '';
+
+        if (href.indexOf('tel:') === 0) {
+          reachGoal('phone_click');
+        }
+
+        if (href.indexOf('viber:') === 0 || href.indexOf('https://t.me/') === 0 || href.indexOf('https://telegram.me/') === 0) {
+          reachGoal('messenger_click');
+        }
+
+        if (/\.pdf(?:[?#]|$)/i.test(href)) {
+          reachGoal('pdf_open');
+        }
+
+        if (href.indexOf('mailto:') === 0) {
+          reachGoal('email_click');
+        }
+      });
 
       (function initCookieConsent() {
         const banner = document.getElementById('cookieBanner');
