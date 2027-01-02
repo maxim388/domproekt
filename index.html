@@ -20,6 +20,20 @@
   <link rel="canonical" href="https://formadoma.by/">
 
   <link rel="stylesheet" href="css/style.css?v=20261128-4">
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116850043', 'ym');
+
+    ym(116850043, 'init', {clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/116850043" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <!-- /Yandex.Metrika counter -->
 </head>
 
 <body>
@@ -423,16 +437,6 @@
     </div>
   </dialog>
 
-  <div class="cookie" id="cookieBanner" role="region" aria-label="Согласие на использование аналитики" hidden>
-    <p>Мы используем необходимые технические данные (localStorage) для работы сайта и атрибуции заявок. Аналитику
-      Яндекс.Метрики подключаем только с вашего согласия. <a href="privacy.html">Подробнее</a></p>
-    <div class="cookie__actions">
-      <button class="btn btn--outline btn--small" type="button" data-cookie-choice="necessary">Только
-        необходимые</button>
-      <button class="btn btn--primary btn--small" type="button" data-cookie-choice="all">Принять аналитику</button>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
@@ -445,7 +449,6 @@
       const PHONE_ERROR = 'Введите мобильный номер в формате +375 XX XXX XX XX. Доступны коды 25, 29, 33, 44.';
 
       const ATTR_KEY = 'dp_attribution_v1';
-      const COOKIE_KEY = 'dp_analytics_consent_v1';
       const ATTR_TTL = 90 * 24 * 60 * 60 * 1000;
       const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
@@ -462,8 +465,6 @@
       const yearNode = document.getElementById('year');
 
       let isSubmitting = false;
-      let metrikaAllowed = false;
-      let metrikaInitialized = false;
 
       function safeGet(key) {
         try {
@@ -1173,33 +1174,8 @@
         initLightbox();
       })();
 
-      // Аналитика включается только после явного согласия посетителя.
-      function initMetrika() {
-        if (!metrikaReady || !metrikaAllowed || metrikaInitialized) {
-          return;
-        }
-
-        metrikaInitialized = true;
-        window.ym = window.ym || function () {
-          (window.ym.a = window.ym.a || []).push(arguments);
-        };
-        window.ym.l = Number(new Date());
-
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://mc.yandex.ru/metrika/tag.js';
-        document.head.appendChild(script);
-
-        window.ym(Number(YM_ID), 'init', {
-          clickmap: true,
-          trackLinks: true,
-          accurateTrackBounce: true,
-          webvisor: false
-        });
-      }
-
       function reachGoal(goal) {
-        if (!metrikaReady || !metrikaAllowed || !metrikaInitialized) {
+        if (!metrikaReady || typeof window.ym !== 'function') {
           return;
         }
 
@@ -1236,47 +1212,6 @@
           reachGoal('email_click');
         }
       });
-
-      (function initCookieConsent() {
-        const banner = document.getElementById('cookieBanner');
-        if (!banner) {
-          return;
-        }
-
-        if (!metrikaReady) {
-          banner.hidden = true;
-          return;
-        }
-
-        const storedChoice = safeGet(COOKIE_KEY);
-        if (storedChoice === 'all') {
-          metrikaAllowed = true;
-          initMetrika();
-          return;
-        }
-
-        if (storedChoice === 'necessary') {
-          return;
-        }
-
-        banner.hidden = false;
-
-        banner.addEventListener('click', function (event) {
-          const button = event.target.closest('[data-cookie-choice]');
-          if (!button) {
-            return;
-          }
-
-          const choice = button.getAttribute('data-cookie-choice');
-          safeSet(COOKIE_KEY, choice);
-          banner.hidden = true;
-
-          if (choice === 'all') {
-            metrikaAllowed = true;
-            initMetrika();
-          }
-        });
-      })();
 
       function setStatus(message, state) {
         if (!formStatus) {
