@@ -264,8 +264,10 @@
 
                 <div class="form__field">
                   <label class="form__label" for="phone">Телефон <span class="req" aria-hidden="true">*</span></label>
-                  <input id="phone" name="phone" type="tel" required minlength="7" maxlength="20" autocomplete="tel"
-                    inputmode="tel" placeholder="+375 (29) 604-42-22" aria-required="true">
+                  <input id="phone" name="phone" type="tel" required maxlength="25" autocomplete="tel"
+                    inputmode="tel" value="+375 " placeholder="+375 29 604 42 22" aria-required="true"
+                    aria-describedby="phoneHint">
+                  <span class="form__hint" id="phoneHint">Только мобильные номера: +375 29 604 42 22. Коды: 25, 29, 33, 44.</span>
                 </div>
 
                 <div class="form__field form__field--full">
@@ -442,6 +444,8 @@
       const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx4RWSzQKGkV9i_ikQktX2aCOwpFtfs2SCROG4w9mzrV6qltzm9B_HRumOWEVxc2QXk/exec';
       const YM_ID = 116850043; // Счётчик Яндекс.Метрики «ФОРМА ДОМА — сайт»
 
+      const PHONE_ERROR = 'Введите мобильный номер в формате +375 29 604 42 22. Доступны коды 25, 29, 33, 44.';
+
       const ATTR_KEY = 'dp_attribution_v1';
       const COOKIE_KEY = 'dp_analytics_consent_v1';
       const ATTR_TTL = 90 * 24 * 60 * 60 * 1000;
@@ -483,30 +487,58 @@
         return String(value || '').trim().toUpperCase().slice(0, 20);
       }
 
+      function phoneDigits(value) {
+        return String(value || '').replace(/\D/g, '');
+      }
+
+      function nationalPhoneDigits(value) {
+        let digits = phoneDigits(value);
+
+        if (digits.indexOf('375') === 0) {
+          digits = digits.slice(3);
+        } else if (digits.indexOf('80') === 0) {
+          digits = digits.slice(2);
+        }
+
+        if (digits.charAt(0) === '0') {
+          digits = digits.slice(1);
+        }
+
+        return digits.slice(0, 9);
+      }
+
+      function formatPhone(value) {
+        const national = nationalPhoneDigits(value);
+
+        if (!national) {
+          return '+375 ';
+        }
+
+        let formatted = '+375 ' + national.slice(0, 2);
+
+        if (national.length > 2) {
+          formatted += ' ' + national.slice(2, 5);
+        }
+
+        if (national.length > 5) {
+          formatted += ' ' + national.slice(5, 7);
+        }
+
+        if (national.length > 7) {
+          formatted += ' ' + national.slice(7, 9);
+        }
+
+        return formatted;
+      }
+
       function normalizePhone(value) {
-        const trimmed = String(value || '').trim();
-        const digits = trimmed.replace(/\D/g, '');
-
-        if (digits.length === 12 && digits.indexOf('375') === 0) {
-          return '+' + digits;
-        }
-
-        if (digits.length === 11 && digits.indexOf('80') === 0) {
-          return '+375' + digits.slice(2);
-        }
-
-        if (digits.length === 9) {
-          return '+375' + digits;
-        }
-
-        return trimmed;
+        const national = nationalPhoneDigits(value);
+        return national.length === 9 ? '+375' + national : '';
       }
 
       function isValidPhone(value) {
-        const digits = String(value || '').replace(/\D/g, '');
-        return (digits.length === 12 && digits.indexOf('375') === 0)
-          || (digits.length === 11 && digits.indexOf('80') === 0)
-          || digits.length === 9;
+        const national = nationalPhoneDigits(value);
+        return national.length === 9 && /^(25|29|33|44)/.test(national);
       }
 
       function readAttribution() {
@@ -1308,17 +1340,46 @@
       }
 
       if (phoneInput) {
-        phoneInput.addEventListener('input', function () {
-          phoneInput.setCustomValidity('');
-        });
+        phoneInput.value = formatPhone(phoneInput.value);
 
-        phoneInput.addEventListener('blur', function () {
-          if (!phoneInput.value.trim()) {
+        function updatePhoneValidity(showIncomplete) {
+          const nationalLength = nationalPhoneDigits(phoneInput.value).length;
+
+          if (!showIncomplete && nationalLength < 9) {
             phoneInput.setCustomValidity('');
+            phoneInput.removeAttribute('aria-invalid');
             return;
           }
 
-          phoneInput.setCustomValidity(isValidPhone(phoneInput.value) ? '' : 'Введите номер в формате +375 (29) XXX-XX-XX');
+          const valid = isValidPhone(phoneInput.value);
+          phoneInput.setCustomValidity(valid ? '' : PHONE_ERROR);
+
+          if (valid) {
+            phoneInput.removeAttribute('aria-invalid');
+          } else {
+            phoneInput.setAttribute('aria-invalid', 'true');
+          }
+        }
+
+        phoneInput.addEventListener('focus', function () {
+          if (!phoneInput.value.trim()) {
+            phoneInput.value = '+375 ';
+          }
+        });
+
+        phoneInput.addEventListener('input', function () {
+          const formatted = formatPhone(phoneInput.value);
+
+          if (phoneInput.value !== formatted) {
+            phoneInput.value = formatted;
+          }
+
+          updatePhoneValidity(false);
+        });
+
+        phoneInput.addEventListener('blur', function () {
+          phoneInput.value = formatPhone(phoneInput.value);
+          updatePhoneValidity(true);
         });
       }
 
@@ -1375,8 +1436,8 @@
           }
 
           if (phoneInput) {
-            phoneInput.value = phone;
-            phoneInput.setCustomValidity(isValidPhone(phone) ? '' : 'Введите номер в формате +375 (29) XXX-XX-XX');
+            phoneInput.value = formatPhone(phoneInput.value);
+            phoneInput.setCustomValidity(isValidPhone(phoneInput.value) ? '' : PHONE_ERROR);
           }
 
           if (promoInput) {
